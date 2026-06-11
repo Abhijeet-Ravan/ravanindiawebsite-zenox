@@ -1,0 +1,47 @@
+{
+  "name": "agni-india",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --port 3000",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "check:types": "tsc --noEmit --project tsconfig.json",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "verify": "npm run lint && npm run check:types && npm run check:build",
+    "lint:fix": "eslint . --fix",
+    "check:build": "next build"
+  },
+  "dependencies": {
+    "@tailwindcss/postcss": "^4.2.4",
+    "lucide-react": "^1.14.0",
+    "next": "15.5.15",
+    "postcss": "^8.5.14",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "tailwindcss": "^4.2.4"
+  },
+  "devDependencies": {
+    "@types/node": "^25.9.2",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "eslint": "^9.39.4",
+    "eslint-config-next": "^16.2.7",
+    "eslint-config-prettier": "^10.1.8",
+    "lefthook": "^2.1.9",
+    "lint-staged": "^17.0.7",
+    "prettier": "^3.8.3",
+    "typescript": "^6.0.3"
+  },
+  "lint-staged": {
+    "*.{js,jsx}": [
+      "eslint --fix --quiet",
+      "prettier --write"
+    ],
+    "*.{css,md,json,mjs,cjs}": [
+      "prettier --write"
+    ]
+  }
+}

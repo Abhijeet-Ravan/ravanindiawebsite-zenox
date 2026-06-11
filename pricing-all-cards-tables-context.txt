@@ -1,0 +1,799 @@
+]633;E;echo "===== VolumePricing wrapper =====";bdddf777-511a-44bc-a119-6d1bd68ef9d4]633;C===== VolumePricing wrapper =====
+1: "use client";
+2: 
+3: import VolumePricing from "./pricing/VolumePricing/VolumePricing";
+4: 
+5: export default VolumePricing;
+
+===== VolumePricing split files =====
+app/_components/pricing/VolumePricing/PlanLadder.js
+app/_components/pricing/VolumePricing/PricingExplanation.js
+app/_components/pricing/VolumePricing/pricing-slider-utils.js
+app/_components/pricing/VolumePricing/ResultCard.js
+app/_components/pricing/VolumePricing/TierTicks.js
+app/_components/pricing/VolumePricing/UsagePanel.js
+app/_components/pricing/VolumePricing/VolumePricingHeader.js
+app/_components/pricing/VolumePricing/VolumePricing.js
+
+===== app/_components/pricing/VolumePricing/PlanLadder.js =====
+1: import { PRICING_TIERS } from "../../../pricing/pricingData";
+2: import {
+3:   formatNumber,
+4:   getTierRateLabel,
+5:   getTierTargetMinutes,
+6:   getTierUsageLabel,
+7: } from "./pricing-slider-utils";
+8: 
+9: export default function PlanLadder({ activePlan, onSelectTier }) {
+10:   return (
+11:     <div className="vol-plan-ladder-wrap">
+12:       <div className="vol-plan-ladder-title">Rate tiers</div>
+13: 
+14:       <div className="vol-plan-ladder">
+15:         {PRICING_TIERS.map((tier) => {
+16:           const isActive = tier.name === activePlan;
+17:           const targetMinutes = getTierTargetMinutes(tier);
+18: 
+19:           return (
+20:             <button
+21:               type="button"
+22:               key={tier.name}
+23:               className={`vol-ladder-item${isActive ? " is-active" : ""}`}
+24:               onClick={() => onSelectTier(tier)}
+25:               aria-pressed={isActive}
+26:               title={`Show pricing at ${formatNumber(targetMinutes)} mins/month`}
+27:             >
+28:               <span className="vol-ladder-name">{tier.name}</span>
+29:               <span className="vol-ladder-usage">
+30:                 {getTierUsageLabel(tier)}
+31:               </span>
+32:               <strong>{getTierRateLabel(tier)}</strong>
+33:             </button>
+34:           );
+35:         })}
+36:       </div>
+37:     </div>
+38:   );
+39: }
+
+===== app/_components/pricing/VolumePricing/PricingExplanation.js =====
+1: import {
+2:   formatNumber,
+3:   getNextPricingTier,
+4:   getTierTargetMinutes,
+5: } from "./pricing-slider-utils";
+6: 
+7: export default function PricingExplanation({ pricing }) {
+8:   const nextTier = getNextPricingTier(pricing.tier.name);
+9: 
+10:   if (!nextTier) {
+11:     return (
+12:       <p className="vol-tier-explanation">
+13:         Enterprise tier selected for high-volume usage at ₹{pricing.tier.rate}
+14:         /min.
+15:       </p>
+16:     );
+17:   }
+18: 
+19:   const nextTargetMinutes = getTierTargetMinutes(nextTier);
+20: 
+21:   return (
+22:     <p className="vol-tier-explanation">
+23:       {pricing.tier.name} is active. Next: {nextTier.name} at{" "}
+24:       {formatNumber(nextTargetMinutes)} mins/month.
+25:     </p>
+26:   );
+27: }
+
+===== app/_components/pricing/VolumePricing/pricing-slider-utils.js =====
+1: import { PRICING_TIERS } from "../../../pricing/pricingData";
+2: 
+3: export const DEFAULT_PRICING_MINUTES = 2000;
+4: export const SLIDER_STEP_MINUTES = 100;
+5: export const TIER_ANIMATION_MS = 560;
+6: 
+7: export const SLIDER_MIN_MINUTES = PRICING_TIERS[0]?.minMinutes ?? 300;
+8: export const SLIDER_MAX_MINUTES =
+9:   PRICING_TIERS[PRICING_TIERS.length - 1]?.minMinutes ?? 10000;
+10: 
+11: export function formatNumber(value) {
+12:   return Math.round(value).toLocaleString("en-IN");
+13: }
+14: 
+15: export function clampMinutes(value) {
+16:   return Math.min(Math.max(value, SLIDER_MIN_MINUTES), SLIDER_MAX_MINUTES);
+17: }
+18: 
+19: export function snapToSliderStep(value) {
+20:   return clampMinutes(
+21:     Math.round(value / SLIDER_STEP_MINUTES) * SLIDER_STEP_MINUTES,
+22:   );
+23: }
+24: 
+25: export function easeOutCubic(progress) {
+26:   return 1 - Math.pow(1 - progress, 3);
+27: }
+28: 
+29: export function getTierTargetMinutes(tier) {
+30:   if (Number.isFinite(tier.minMinutes) && tier.minMinutes > 0) {
+31:     return clampMinutes(tier.minMinutes);
+32:   }
+33: 
+34:   return SLIDER_MIN_MINUTES;
+35: }
+36: 
+37: export function getTierUsageLabel(tier) {
+38:   if (Number.isFinite(tier.included) && tier.included > 0) {
+39:     return `${formatNumber(tier.included)} mins included`;
+40:   }
+41: 
+42:   return "High-volume usage";
+43: }
+44: 
+45: export function getTierRateLabel(tier) {
+46:   if (Number.isFinite(tier.included) && tier.included > 0) {
+47:     return `₹${tier.rate}/min overage`;
+48:   }
+49: 
+50:   return `₹${tier.rate}/min`;
+51: }
+52: 
+53: export function getNextPricingTier(activeTierName) {
+54:   const activeIndex = PRICING_TIERS.findIndex(
+55:     (tier) => tier.name === activeTierName,
+56:   );
+57: 
+58:   return PRICING_TIERS[activeIndex + 1] ?? null;
+59: }
+60: 
+61: export function getSliderPercent(minutes) {
+62:   const clampedMinutes = clampMinutes(minutes);
+63: 
+64:   return (
+65:     ((clampedMinutes - SLIDER_MIN_MINUTES) /
+66:       (SLIDER_MAX_MINUTES - SLIDER_MIN_MINUTES)) *
+67:     100
+68:   );
+69: }
+70: 
+71: export function prefersReducedMotion() {
+72:   if (typeof window === "undefined") return false;
+73: 
+74:   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+75: }
+
+===== app/_components/pricing/VolumePricing/ResultCard.js =====
+1: import { formatNumber } from "./pricing-slider-utils";
+2: 
+3: export default function ResultCard({ pricing }) {
+4:   const planLine = `${pricing.tier.name} plan · ₹${pricing.tier.rate}/min`;
+5: 
+6:   return (
+7:     <div className="vol-result-card">
+8:       <span className="vol-label">Estimated monthly cost</span>
+9: 
+10:       <div className="vol-total-big">
+11:         {"₹"}
+12:         {formatNumber(pricing.total)}
+13:         <span className="vol-rate-unit">/month</span>
+14:       </div>
+15: 
+16:       <p className="vol-selected-note">{planLine}</p>
+17: 
+18:       <div className="vol-breakdown">
+19:         {pricing.isEnterprise ? (
+20:           <>
+21:             <div className="vol-breakdown-row">
+22:               <span>Selected minutes</span>
+23:               <strong>{formatNumber(pricing.minutes)} mins</strong>
+24:             </div>
+25: 
+26:             <div className="vol-breakdown-row">
+27:               <span>Usage rate</span>
+28:               <strong>₹{pricing.tier.rate}/min</strong>
+29:             </div>
+30: 
+31:             <div className="vol-breakdown-row">
+32:               <span>Usage cost</span>
+33:               <strong>₹{formatNumber(pricing.total)}</strong>
+34:             </div>
+35:           </>
+36:         ) : (
+37:           <>
+38:             <div className="vol-breakdown-row">
+39:               <span>Base plan</span>
+40:               <strong>₹{formatNumber(pricing.tier.base)}</strong>
+41:             </div>
+42: 
+43:             <div className="vol-breakdown-row">
+44:               <span>Included minutes</span>
+45:               <strong>{formatNumber(pricing.tier.included)} mins</strong>
+46:             </div>
+47: 
+48:             <div className="vol-breakdown-row">
+49:               <span>Extra minutes</span>
+50:               <strong>{formatNumber(pricing.overage)} mins</strong>
+51:             </div>
+52: 
+53:             <div className="vol-breakdown-row">
+54:               <span>Extra usage</span>
+55:               <strong>₹{formatNumber(pricing.overageCost)}</strong>
+56:             </div>
+57:           </>
+58:         )}
+59: 
+60:         <div className="vol-breakdown-total">
+61:           <span>Total</span>
+62:           <strong>₹{formatNumber(pricing.total)}</strong>
+63:         </div>
+64:       </div>
+65:     </div>
+66:   );
+67: }
+
+===== app/_components/pricing/VolumePricing/TierTicks.js =====
+1: import { PRICING_TIERS } from "../../../pricing/pricingData";
+2: import {
+3:   formatNumber,
+4:   getSliderPercent,
+5:   getTierTargetMinutes,
+6: } from "./pricing-slider-utils";
+7: 
+8: export default function TierTicks({ activePlan, onSelectTier }) {
+9:   return (
+10:     <div className="vol-tier-ticks" aria-label="Pricing tier thresholds">
+11:       {PRICING_TIERS.map((tier) => {
+12:         const targetMinutes = getTierTargetMinutes(tier);
+13:         const isActive = tier.name === activePlan;
+14: 
+15:         return (
+16:           <button
+17:             type="button"
+18:             key={tier.name}
+19:             className={`vol-tier-tick${isActive ? " is-active" : ""}`}
+20:             style={{ left: `${getSliderPercent(targetMinutes)}%` }}
+21:             onClick={() => onSelectTier(tier)}
+22:             aria-label={`Jump to ${tier.name} tier at ${formatNumber(
+23:               targetMinutes,
+24:             )} minutes per month`}
+25:           >
+26:             <span className="vol-tier-tick-dot" />
+27:             <span className="vol-tier-tick-label">{tier.name}</span>
+28:           </button>
+29:         );
+30:       })}
+31:     </div>
+32:   );
+33: }
+
+===== app/_components/pricing/VolumePricing/UsagePanel.js =====
+1: import {
+2:   SLIDER_MAX_MINUTES,
+3:   SLIDER_MIN_MINUTES,
+4:   SLIDER_STEP_MINUTES,
+5:   formatNumber,
+6:   getSliderPercent,
+7: } from "./pricing-slider-utils";
+8: import TierTicks from "./TierTicks";
+9: 
+10: export default function UsagePanel({
+11:   minutes,
+12:   onChange,
+13:   onUserInputStart,
+14:   pricing,
+15:   activePlan,
+16:   onSelectTier,
+17: }) {
+18:   return (
+19:     <div className="vol-slider-wrap">
+20:       <div className="vol-slider-head">
+21:         <span className="vol-label">Usage</span>
+22:         <div className="vol-usage-value">
+23:           {formatNumber(minutes)} mins / month
+24:         </div>
+25:       </div>
+26: 
+27:       <input
+28:         type="range"
+29:         min={SLIDER_MIN_MINUTES}
+30:         max={SLIDER_MAX_MINUTES}
+31:         step={SLIDER_STEP_MINUTES}
+32:         value={minutes}
+33:         aria-label="Estimated monthly call minutes"
+34:         aria-valuetext={`${formatNumber(minutes)} minutes per month`}
+35:         onPointerDown={onUserInputStart}
+36:         onKeyDown={onUserInputStart}
+37:         onChange={(event) => onChange(Number(event.target.value))}
+38:         className="vol-slider"
+39:         style={{ "--vol-progress": `${getSliderPercent(minutes)}%` }}
+40:       />
+41: 
+42:       <div className="vol-slider-labels">
+43:         <span>{formatNumber(SLIDER_MIN_MINUTES)} mins</span>
+44:         <span>{formatNumber(SLIDER_MAX_MINUTES)} mins</span>
+45:       </div>
+46: 
+47:       <TierTicks activePlan={activePlan} onSelectTier={onSelectTier} />
+48: 
+49:       <p className="vol-usage-note">
+50:         {pricing.isEnterprise
+51:           ? `Enterprise usage billed at ₹${pricing.tier.rate}/min.`
+52:           : `Includes first ${formatNumber(
+53:               pricing.tier.included,
+54:             )} mins. Extra usage billed at ₹${pricing.tier.rate}/min.`}
+55:       </p>
+56:     </div>
+57:   );
+58: }
+
+===== app/_components/pricing/VolumePricing/VolumePricingHeader.js =====
+1: export default function VolumePricingHeader() {
+2:   return (
+3:     <div className="vol-header">
+4:       <span className="vol-eyebrow">volume pricing</span>
+5:       <h3>Volume pricing that scales.</h3>
+6:       <p>
+7:         Estimate monthly cost, compare rate tiers, and see how usage changes
+8:         your plan.
+9:       </p>
+10:     </div>
+11:   );
+12: }
+
+===== app/_components/pricing/VolumePricing/VolumePricing.js =====
+1: "use client";
+2: 
+3: import { useEffect, useRef, useState } from "react";
+4: import { getPricingSummary } from "../../../pricing/pricingData";
+5: import PlanLadder from "./PlanLadder";
+6: import PricingExplanation from "./PricingExplanation";
+7: import ResultCard from "./ResultCard";
+8: import UsagePanel from "./UsagePanel";
+9: import VolumePricingHeader from "./VolumePricingHeader";
+10: import {
+11:   DEFAULT_PRICING_MINUTES,
+12:   TIER_ANIMATION_MS,
+13:   clampMinutes,
+14:   easeOutCubic,
+15:   getTierTargetMinutes,
+16:   prefersReducedMotion,
+17:   snapToSliderStep,
+18: } from "./pricing-slider-utils";
+19: 
+20: export default function VolumePricing() {
+21:   const [minutes, setMinutes] = useState(DEFAULT_PRICING_MINUTES);
+22:   const [isAnimatingTier, setIsAnimatingTier] = useState(false);
+23:   const animationFrameRef = useRef(null);
+24:   const animationTimeoutRef = useRef(null);
+25:   const pricing = getPricingSummary(minutes);
+26: 
+27:   function stopTierAnimation() {
+28:     if (animationFrameRef.current) {
+29:       cancelAnimationFrame(animationFrameRef.current);
+30:       animationFrameRef.current = null;
+31:     }
+32: 
+33:     if (animationTimeoutRef.current) {
+34:       clearTimeout(animationTimeoutRef.current);
+35:       animationTimeoutRef.current = null;
+36:     }
+37: 
+38:     setIsAnimatingTier(false);
+39:   }
+40: 
+41:   function handleMinutesChange(nextMinutes) {
+42:     stopTierAnimation();
+43:     setMinutes(clampMinutes(nextMinutes));
+44:   }
+45: 
+46:   function animateToTier(tier) {
+47:     const targetMinutes = getTierTargetMinutes(tier);
+48:     const startMinutes = minutes;
+49: 
+50:     stopTierAnimation();
+51: 
+52:     if (prefersReducedMotion()) {
+53:       setMinutes(targetMinutes);
+54:       return;
+55:     }
+56: 
+57:     if (targetMinutes === startMinutes) {
+58:       setIsAnimatingTier(true);
+59: 
+60:       animationTimeoutRef.current = setTimeout(() => {
+61:         setIsAnimatingTier(false);
+62:         animationTimeoutRef.current = null;
+63:       }, 260);
+64: 
+65:       return;
+66:     }
+67: 
+68:     setIsAnimatingTier(true);
+69: 
+70:     const startedAt = performance.now();
+71: 
+72:     function tick(now) {
+73:       const progress = Math.min((now - startedAt) / TIER_ANIMATION_MS, 1);
+74:       const easedProgress = easeOutCubic(progress);
+75:       const nextMinutes = snapToSliderStep(
+76:         startMinutes + (targetMinutes - startMinutes) * easedProgress,
+77:       );
+78: 
+79:       setMinutes(progress === 1 ? targetMinutes : nextMinutes);
+80: 
+81:       if (progress < 1) {
+82:         animationFrameRef.current = requestAnimationFrame(tick);
+83:         return;
+84:       }
+85: 
+86:       animationFrameRef.current = null;
+87:       setIsAnimatingTier(false);
+88:     }
+89: 
+90:     animationFrameRef.current = requestAnimationFrame(tick);
+91:   }
+92: 
+93:   useEffect(() => {
+94:     return () => {
+95:       if (animationFrameRef.current) {
+96:         cancelAnimationFrame(animationFrameRef.current);
+97:       }
+98: 
+99:       if (animationTimeoutRef.current) {
+100:         clearTimeout(animationTimeoutRef.current);
+101:       }
+102:     };
+103:   }, []);
+104: 
+105:   return (
+106:     <div className={`vol-wrap${isAnimatingTier ? " is-animating-tier" : ""}`}>
+107:       <div className="vol-top">
+108:         <div className="vol-control-panel">
+109:           <VolumePricingHeader />
+110:           <UsagePanel
+111:             minutes={minutes}
+112:             onChange={handleMinutesChange}
+113:             onUserInputStart={stopTierAnimation}
+114:             pricing={pricing}
+115:             activePlan={pricing.tier.name}
+116:             onSelectTier={animateToTier}
+117:           />
+118:           <PricingExplanation pricing={pricing} />
+119:         </div>
+120: 
+121:         <ResultCard pricing={pricing} />
+122:       </div>
+123: 
+124:       <PlanLadder activePlan={pricing.tier.name} onSelectTier={animateToTier} />
+125:     </div>
+126:   );
+127: }
+
+===== volume pricing CSS selectors in globals =====
+7907:.vol-wrap {
+7916:.vol-top {
+7923:.vol-control-panel {
+7927:.vol-header {
+7931:.vol-eyebrow {
+7941:.vol-header h3 {
+7952:.vol-header p {
+7962:.vol-slider-wrap {
+7969:.vol-slider-head {
+7973:.vol-label,
+7974:.vol-plan-ladder-title {
+7982:.vol-usage-value {
+7991:.vol-slider {
+8003:.vol-slider::-webkit-slider-thumb {
+8014:.vol-slider::-moz-range-thumb {
+8023:.vol-slider-labels {
+8031:.vol-usage-note {
+8039:.vol-result-card {
+8047:.vol-total-big {
+8061:.vol-rate-unit {
+8069:.vol-selected-note {
+8077:.vol-breakdown {
+8085:.vol-breakdown-row,
+8086:.vol-breakdown-total {
+8095:.vol-breakdown-row span {
+8099:.vol-breakdown-row strong,
+8100:.vol-breakdown-total strong {
+8107:.vol-breakdown-total {
+8113:.vol-plan-ladder-wrap {
+8119:.vol-plan-ladder-title {
+8125:.vol-plan-ladder {
+8131:.vol-ladder-item {
+8144:.vol-ladder-item strong {
+8150:.vol-ladder-item.is-active {
+8157:  .vol-plan-ladder {
+8222:  .vol-top {
+8227:  .vol-wrap {
+8231:  .vol-plan-ladder {
+8278:  .vol-wrap {
+8400:  .vol-wrap {
+8404:  .vol-total-big {
+10334:.vol-wrap {
+10348:.vol-top {
+10355:.vol-control-panel {
+10359:.vol-header {
+10363:.vol-eyebrow,
+10364:.vol-label,
+10365:.vol-plan-ladder-title {
+10375:.vol-header h3 {
+10388:.vol-header p,
+10389:.vol-usage-note,
+10390:.vol-slider-labels,
+10391:.vol-selected-note,
+10392:.vol-breakdown-row span {
+10399:.vol-header p {
+10406:.vol-slider-wrap {
+10414:.vol-slider-head {
+10418:.vol-usage-value {
+10427:.vol-slider {
+10436:    var(--accent) 0 var(--vol-progress, 0%),
+10437:    #d0d5dd var(--vol-progress, 0%) 100%
+10444:.vol-wrap.is-animating-tier .vol-slider {
+10448:.vol-slider::-webkit-slider-thumb {
+10461:.vol-slider::-moz-range-thumb {
+10473:.vol-slider-labels {
+10482:.vol-tier-ticks {
+10488:.vol-tier-tick {
+10508:.vol-tier-tick-dot {
+10521:.vol-tier-tick-label {
+10527:.vol-tier-tick:hover .vol-tier-tick-dot,
+10528:.vol-tier-tick.is-active .vol-tier-tick-dot {
+10534:.vol-tier-tick:focus-visible {
+10540:.vol-usage-note {
+10546:.vol-tier-explanation {
+10558:.vol-result-card {
+10570:.vol-total-big {
+10585:.vol-rate-unit {
+10593:.vol-selected-note {
+10599:.vol-breakdown {
+10607:.vol-breakdown-row,
+10608:.vol-breakdown-total {
+10618:.vol-breakdown-row strong,
+10619:.vol-breakdown-total strong {
+10626:.vol-breakdown-total {
+10632:.vol-plan-ladder-wrap {
+10638:.vol-plan-ladder-title {
+10643:.vol-plan-ladder {
+10649:.vol-ladder-item {
+10673:.vol-ladder-item:hover {
+10680:.vol-ladder-item.is-active {
+10684:  animation: vol-tier-select 360ms cubic-bezier(0.16, 1, 0.3, 1);
+10687:.vol-ladder-item.is-active:hover {
+10691:.vol-ladder-item:focus-visible {
+10696:.vol-ladder-name {
+10703:.vol-ladder-usage {
+10711:.vol-ladder-item strong {
+10718:.vol-wrap.is-animating-tier .vol-result-card {
+10719:  animation: vol-result-lift 560ms cubic-bezier(0.16, 1, 0.3, 1);
+10722:.vol-wrap.is-animating-tier .vol-total-big {
+10723:  animation: vol-number-pop 560ms cubic-bezier(0.16, 1, 0.3, 1);
+10726:@keyframes vol-result-lift {
+10743:@keyframes vol-number-pop {
+10757:@keyframes vol-tier-select {
+10772:  .vol-wrap {
+10777:  .vol-top {
+10782:  .vol-header,
+10783:  .vol-header h3,
+10784:  .vol-header p {
+10788:  .vol-header h3 {
+10792:  .vol-plan-ladder {
+10798:  .vol-wrap {
+10803:  .vol-result-card {
+10807:  .vol-plan-ladder {
+10811:  .vol-ladder-item {
+10817:  .vol-wrap.is-animating-tier .vol-result-card,
+10818:  .vol-wrap.is-animating-tier .vol-total-big,
+10819:  .vol-ladder-item.is-active {
+10823:  .vol-slider,
+10824:  .vol-ladder-item,
+10825:  .vol-tier-tick-dot,
+10826:  .vol-result-card,
+10827:  .vol-total-big {
+
+===== pricing page card/table selectors currently in pricing.css =====
+64:.pr-cards {
+70:.pr-card {
+79:.pr-card:first-child {
+82:.pr-card:last-child {
+85:.pr-card-pop {
+90:.pr-card-pop::after {
+126:.pr-card-name {
+133:.pr-card-desc {
+142:.pr-card-price {
+161:.pr-card-rate {
+168:.pr-card-highlights {
+175:.pr-card-highlight-item {
+184:.pr-card-highlight-item:last-child {
+187:.pr-card-actions {
+190:.pr-card-cta-secondary {
+201:.pr-card-cta-secondary:hover {
+204:.pr-card-cta {
+261:.pr-capabilities-wrap {
+264:.pr-capabilities-eyebrow {
+273:.pr-cap-table {
+279:.pr-cap-th-label {
+291:.pr-cap-th-plan {
+303:.pr-cap-th-pop {
+307:.pr-cap-cat-row td {
+316:.pr-cap-row {
+319:.pr-cap-row:hover {
+322:.pr-cap-td-label {
+328:.pr-cap-td {
+334:.pr-cap-td-pop {
+337:.pr-cap-check {
+342:.pr-cap-dash {
+347:.pr-cap-text {
+353:.pr-cap-cta-row td {
+357:.pr-cap-cta-btn {
+370:.pr-cap-cta-btn:hover {
+374:.pr-cap-footer {
+379:.pr-cap-footer p {
+391:.pr-table-scroll {
+395:.pr-table {
+401:.pr-table thead tr {
+479:.pr-addons {
+486:.pr-telephony {
+489:.pr-telephony-header {
+492:.pr-telephony-header p {
+500:.pr-telephony-note {
+521:.pr-twilio-table td,
+522:.pr-twilio-table th {
+531:.pr-twilio-disclaimer {
+541:.pr-examples {
+544:.pr-examples-grid {
+550:.pr-example-card {
+555:.pr-example-card:first-child {
+558:.pr-example-card:last-child {
+613:.pr-examples-note {
+621:.pr-faq-strip {
+632:.pr-faq-strip-text h3 {
+640:.pr-faq-strip-text p {
+647:.pr-faq-strip-btns {
+652:.pr-faq-btn {
+662:.pr-faq-primary {
+666:.pr-faq-primary:hover {
+669:.pr-faq-ghost {
+674:.pr-faq-ghost:hover {
+681:  .pr-cards {
+684:  .pr-card:first-child {
+687:  .pr-card:nth-child(2) {
+690:  .pr-card:nth-child(3) {
+693:  .pr-card:last-child {
+696:  .pr-examples-grid {
+699:  .pr-example-card:first-child,
+700:  .pr-example-card:last-child,
+701:  .pr-example-card {
+712:  .pr-cards {
+716:  .pr-card,
+717:  .pr-card:first-child,
+718:  .pr-card:nth-child(2),
+719:  .pr-card:nth-child(3),
+720:  .pr-card:last-child {
+726:  .pr-faq-strip {
+729:  .pr-faq-strip-btns {
+732:  .pr-faq-btn {
+741:  .pr-cards {
+745:  .pr-card {
+760:  .pr-card {
+769:  .pr-card--growth .pr-card-highlights {
+827:.pr-cards {
+831:.pr-card,
+832:.pr-example-card {
+838:.pr-card:first-child,
+839:.pr-card:last-child,
+840:.pr-example-card:first-child,
+841:.pr-example-card:last-child {
+845:.pr-card-pop {
+851:.pr-card-pop::after {
+866:.pr-card-name,
+869:.pr-cap-cat-row td,
+872:.pr-faq-strip-text h3 {
+876:.pr-card-desc,
+878:.pr-card-highlight-item,
+880:.pr-cap-td-label,
+881:.pr-cap-td,
+882:.pr-cap-text,
+886:.pr-telephony-header p,
+887:.pr-telephony-note,
+890:.pr-faq-strip-text p {
+894:.pr-card-rate,
+900:.pr-card-highlight-item,
+903:.pr-cap-row {
+907:.pr-card-cta-secondary {
+911:.pr-card-cta-secondary:hover {
+917:.pr-faq-ghost {
+924:.pr-faq-ghost:hover {
+931:.pr-faq-primary {
+938:.pr-faq-primary:hover {
+943:.pr-cap-cta-btn {
+950:.pr-cap-cta-btn:hover {
+956:.pr-table-scroll {
+963:.pr-cap-table,
+964:.pr-table {
+968:.pr-cap-th-label,
+969:.pr-cap-th-plan,
+972:.pr-capabilities-eyebrow,
+976:.pr-twilio-disclaimer,
+977:.pr-examples-note,
+978:.pr-cap-footer p {
+982:.pr-cap-th-label,
+983:.pr-cap-th-plan,
+984:.pr-table thead tr,
+985:.pr-cap-cat-row td,
+986:.pr-cap-cta-row td,
+987:.pr-cap-footer,
+992:.pr-cap-th-pop {
+997:.pr-cap-td-pop,
+1003:.pr-cap-row:hover,
+1008:.pr-cap-check,
+1013:.pr-cap-dash,
+1019:.pr-addons {
+1023:.pr-telephony-note {
+1042:.pr-faq-strip {
+1049:.pr-page .vol-card,
+1050:.pr-page .vol-shell,
+1051:.pr-page .vol-panel,
+1052:.pr-page .vol-meter,
+1054:.pr-page .vp-card {
+1061:.pr-page .vol-header h3,
+1062:.pr-page .vol-title,
+1063:.pr-page .vol-price,
+1064:.pr-page .vp-title,
+1065:.pr-page .vp-price {
+1069:.pr-page .vol-header p,
+1070:.pr-page .vol-copy,
+1071:.pr-page .vol-label,
+1072:.pr-page .vol-muted,
+1073:.pr-page .vp-copy,
+1074:.pr-page .vp-muted {
+1124:.pr-capabilities-wrap {
+1128:.pr-capabilities-eyebrow {
+1135:.pr-capabilities-wrap .pr-table-scroll {
+1145:.pr-cap-table {
+1150:.pr-cap-table thead {
+1154:.pr-cap-th-label,
+1155:.pr-cap-th-plan {
+1164:.pr-cap-th-label {
+1168:.pr-cap-th-plan {
+1172:.pr-cap-th-pop {
+1178:.pr-cap-cat-row td {
+1191:.pr-cap-row {
+1195:.pr-cap-row:last-child {
+1199:.pr-cap-row:hover {
+1203:.pr-cap-td-label {
+1211:.pr-cap-td {
+1218:.pr-cap-td-pop {
+1222:.pr-cap-check {
+1235:.pr-cap-dash {
+1240:.pr-cap-text {
+1246:.pr-cap-cta-row td {
+1252:.pr-cap-cta-row .pr-cap-td-pop {
+1256:.pr-cap-cta-btn {
+1268:.pr-cap-cta-btn:hover {
+1274:.pr-cap-footer {
+1282:.pr-cap-footer p {
+1288:.pr-compare-wrap .pr-table-scroll,
+1289:.pr-addons .pr-table-scroll,
+1290:.pr-telephony .pr-table-scroll {
+1298:.pr-table th {
+1310:.pr-table td {
+1314:.pr-table tbody tr:last-child td {
+1319:  .pr-capabilities-wrap .pr-table-scroll,
+1320:  .pr-compare-wrap .pr-table-scroll,
+1321:  .pr-addons .pr-table-scroll,
+1322:  .pr-telephony .pr-table-scroll {
+1327:  .pr-cap-th-label,
+1328:  .pr-cap-th-plan,
+1329:  .pr-cap-td-label,
+1330:  .pr-cap-td,
+1331:  .pr-cap-cat-row td,
+1332:  .pr-cap-cta-row td {
+
+===== validation scripts =====
+9:    "lint": "eslint .",
+10:    "check:types": "tsc --noEmit --project tsconfig.json",
+13:    "verify": "npm run lint && npm run check:types && npm run check:build",
+15:    "check:build": "next build"

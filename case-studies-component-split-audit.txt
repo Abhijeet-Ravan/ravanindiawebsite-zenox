@@ -1,0 +1,99 @@
+]633;E;echo "===== case study components =====";d522606a-e1d4-4b8e-a2ed-b0e181f5f289]633;C===== case study components =====
+app/case-studies/components/CaseStudyCta.js
+app/case-studies/components/CaseStudyGridCard.js
+app/case-studies/components/CaseStudySidebar.js
+app/case-studies/components/CaseStudyTypeBadge.js
+app/case-studies/components/FeaturedCaseStudyCard.js
+
+===== page imports and size =====
+  90 app/case-studies/page.js
+ 104 app/case-studies/[slug]/page.js
+ 194 total
+1: import './cs.css';
+2: import Nav from '../_components/Nav';
+3: import Footer from '../_components/Footer';
+4: import {
+5:   CASE_STUDY_CARDS,
+6:   CASE_STUDY_TYPES,
+7: } from './caseStudiesData';
+8: import { CaseStudiesBottomCta } from './components/CaseStudyCta';
+9: import CaseStudyGridCard from './components/CaseStudyGridCard';
+10: import CaseStudyTypeBadge from './components/CaseStudyTypeBadge';
+11: import FeaturedCaseStudyCard from './components/FeaturedCaseStudyCard';
+12: 
+13: export const metadata = {
+14:   title: 'Case Studies — Agni India | Real results across India',
+15:   description: 'How Indian businesses use Agni voice AI. Real deployments, real metrics — telesales, collections, support, insurance, real estate, and more.',
+16: };
+17: 
+18: export default function CaseStudiesPage() {
+19:   const featured = CASE_STUDY_CARDS.slice(0, 2);
+20:   const rest = CASE_STUDY_CARDS.slice(2);
+21: 
+22:   return (
+23:     <div className="cs-page">
+24:       <Nav />
+25: 
+26:       <main className="cs-main">
+27: 
+28:         {/* HERO */}
+29:         <div className="cs-page-hero">
+30:           <div className="cs-page-hero-tag">real deployments · real india</div>
+31:           <h1>Voice AI that works<br /><em>where India works.</em></h1>
+32:           <p className="cs-page-hero-sub">
+33:             From Mumbai NBFCs to Tamil Nadu hospital chains — real results from Indian businesses
+34:             that deployed Agni across collections, telesales, support, and more.
+35:           </p>
+36:           <div className="cs-page-stats">
+37:             <div className="cs-page-stat">
+38:               <span className="cs-page-stat-val">50+</span>
+39:               <span className="cs-page-stat-lbl">Indian businesses</span>
+40:             </div>
+
+1: import Link from 'next/link';
+2: import { notFound } from 'next/navigation';
+3: import '../cs.css';
+4: import Nav from '../../_components/Nav';
+5: import Footer from '../../_components/Footer';
+6: import {
+7:   CASE_STUDIES_BY_SLUG,
+8:   CASE_STUDY_SLUGS,
+9: } from '../caseStudiesData';
+10: import { CaseStudyDetailCta } from '../components/CaseStudyCta';
+11: import CaseStudySidebar from '../components/CaseStudySidebar';
+12: 
+13: export function generateStaticParams() {
+14:   return CASE_STUDY_SLUGS.map((slug) => ({ slug }));
+15: }
+16: 
+17: export function generateMetadata({ params }) {
+18:   const s = CASE_STUDIES_BY_SLUG[params.slug];
+19:   if (!s) return {};
+20:   return {
+21:     title: `${s.headline} — ${s.industry} Case Study | Agni India`,
+22:     description: s.tagline,
+23:   };
+24: }
+25: 
+26: export default function CaseStudyPage({ params }) {
+27:   const s = CASE_STUDIES_BY_SLUG[params.slug];
+28:   if (!s) notFound();
+29: 
+30:   return (
+31:     <div className="cs-page">
+32:       <Nav />
+33: 
+34:       <main className="cs-detail-main">
+35: 
+36:         <div className="cs-detail-breadcrumb">
+37:           <Link href="/case-studies">← all case studies</Link>
+38:           <span>{s.industry} · {s.vertical}</span>
+39:         </div>
+40: 
+41:         <div className="cs-detail-hero">
+42:           <span className="cs-eyebrow">{s.industry} · {s.location}, {s.state}</span>
+43:           <h1>{s.headline}</h1>
+44:           <p className="cs-lead">{s.tagline}</p>
+45:           <div className="cs-detail-tags">
+
+===== remaining inline styles in case studies =====

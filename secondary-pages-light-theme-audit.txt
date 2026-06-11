@@ -1,0 +1,4 @@
+]633;E;echo "===== remaining dark page backgrounds =====";8eef467d-837c-40ae-9048-ee06b9708a58]633;C===== remaining dark page backgrounds =====
+
+===== remaining inline styles in themed secondary pages =====
+app/roi-calculator/page.js:426:                  <span style={{ "--roi-coverage-width": `${coverageBarWidth}%` }} />

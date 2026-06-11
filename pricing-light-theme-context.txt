@@ -1,0 +1,2516 @@
+]633;E;echo "===== app/pricing/page.js =====";484f14e3-40dd-46d4-90b1-a90b4b1e2ea8]633;C===== app/pricing/page.js =====
+1: import Nav from "../_components/Nav";
+2: import Footer from "../_components/Footer";
+3: import VolumePricing from "../_components/VolumePricing";
+4: import PricingAddOns from "./components/PricingAddOns";
+5: import PricingCapabilities from "./components/PricingCapabilities";
+6: import PricingComparisonTable from "./components/PricingComparisonTable";
+7: import PricingCostExamples from "./components/PricingCostExamples";
+8: import PricingFaqStrip from "./components/PricingFaqStrip";
+9: import PricingHero from "./components/PricingHero";
+10: import PricingPlanCards from "./components/PricingPlanCards";
+11: import PricingTelephonyCosts from "./components/PricingTelephonyCosts";
+12: import "./pricing.css";
+13: 
+14: export const metadata = {
+15:   title: "Pricing | Agni by Ravan.ai — Transparent INR Pricing for Voice AI",
+16:   description:
+17:     "Agni voice AI pricing in INR. Platform plans from ₹2,999/mo with included minutes + overage rate. Twilio telephony costs explained separately. No dollar conversion, no hidden fees.",
+18: };
+19: 
+20: export default function PricingPage() {
+21:   return (
+22:     <div className="pr-page">
+23:       <Nav />
+24:       <main className="pr-main">
+25:         <PricingHero />
+26:         <PricingPlanCards />
+27:         <VolumePricing />
+28:         <PricingCapabilities />
+29:         <PricingComparisonTable />
+30:         <PricingAddOns />
+31:         <PricingTelephonyCosts />
+32:         <PricingCostExamples />
+33:         <PricingFaqStrip />
+34:       </main>
+35:       <Footer />
+36:     </div>
+37:   );
+38: }
+
+===== app/pricing/pricing.css =====
+1: /* ═══════════════════════════════
+2:    PRICING PAGE — stylesheet
+3:    ═══════════════════════════════ */
+4: 
+5: .pr-page {
+6:   min-height: 100vh;
+7:   background: #060606;
+8: }
+9: .pr-main {
+10:   max-width: 1120px;
+11:   margin: 0 auto;
+12:   padding: 112px 48px 100px;
+13: }
+14: 
+15: /* hero */
+16: .pr-hero {
+17:   text-align: center;
+18:   margin-bottom: 48px;
+19: }
+20: .pr-eyebrow {
+21:   font-family: "JetBrains Mono", monospace;
+22:   font-size: 10px;
+23:   color: #e8572a;
+24:   letter-spacing: 4px;
+25:   text-transform: uppercase;
+26:   margin-bottom: 20px;
+27:   display: block;
+28: }
+29: .pr-hero h1 {
+30:   font-family: "Instrument Serif", Georgia, serif;
+31:   font-weight: 400;
+32:   font-size: clamp(36px, 5.5vw, 68px);
+33:   line-height: 1.06;
+34:   letter-spacing: -2.5px;
+35:   color: #f2ede6;
+36:   margin-bottom: 20px;
+37: }
+38: .pr-hero h1 em {
+39:   font-style: italic;
+40:   color: #e8572a;
+41: }
+42: .pr-hero > p {
+43:   font-family: "DM Sans", sans-serif;
+44:   font-size: 17px;
+45:   font-weight: 300;
+46:   color: #b5ab9d;
+47:   max-width: 520px;
+48:   margin: 0 auto 20px;
+49:   line-height: 1.7;
+50: }
+51: .pr-hero-note {
+52:   display: flex;
+53:   align-items: center;
+54:   justify-content: center;
+55:   gap: 12px;
+56:   font-family: "JetBrains Mono", monospace;
+57:   font-size: 9px;
+58:   color: #3d3830;
+59:   letter-spacing: 1px;
+60:   flex-wrap: wrap;
+61: }
+62: 
+63: /* plan cards row */
+64: .pr-cards {
+65:   display: grid;
+66:   grid-template-columns: repeat(4, 1fr);
+67:   gap: 2px;
+68:   margin-bottom: 64px;
+69: }
+70: .pr-card {
+71:   position: relative;
+72:   padding: 26px 22px 22px;
+73:   background: rgba(10, 10, 10, 0.9);
+74:   border: 1px solid #2a1f18;
+75:   display: flex;
+76:   flex-direction: column;
+77:   gap: 0;
+78: }
+79: .pr-card:first-child {
+80:   border-radius: 16px 0 0 16px;
+81: }
+82: .pr-card:last-child {
+83:   border-radius: 0 16px 16px 0;
+84: }
+85: .pr-card-pop {
+86:   background: rgba(232, 87, 42, 0.04);
+87:   border-color: rgba(232, 87, 42, 0.2);
+88:   position: relative;
+89: }
+90: .pr-card-pop::after {
+91:   content: "";
+92:   position: absolute;
+93:   top: 0;
+94:   left: 0;
+95:   right: 0;
+96:   height: 2px;
+97:   background: #e8572a;
+98: }
+99: .pr-badge {
+100:   font-family: "JetBrains Mono", monospace;
+101:   font-size: 8px;
+102:   letter-spacing: 1.5px;
+103:   text-transform: uppercase;
+104:   color: #060606;
+105:   background: #e8572a;
+106:   padding: 2px 9px;
+107:   border-radius: 100px;
+108:   display: inline-block;
+109:   width: fit-content;
+110:   margin-bottom: 6px;
+111: }
+112: .pr-highlight {
+113:   font-family: "JetBrains Mono", monospace;
+114:   font-size: 8px;
+115:   letter-spacing: 1.5px;
+116:   text-transform: uppercase;
+117:   color: #e8572a;
+118:   background: rgba(232, 87, 42, 0.1);
+119:   border: 1px solid rgba(232, 87, 42, 0.2);
+120:   padding: 2px 9px;
+121:   border-radius: 100px;
+122:   display: inline-block;
+123:   width: fit-content;
+124:   margin-bottom: 6px;
+125: }
+126: .pr-card-name {
+127:   font-family: "Instrument Serif", Georgia, serif;
+128:   font-weight: 400;
+129:   font-size: 22px;
+130:   color: #f2ede6;
+131:   letter-spacing: -0.3px;
+132: }
+133: .pr-card-desc {
+134:   font-family: "DM Sans", sans-serif;
+135:   font-size: 12px;
+136:   font-weight: 300;
+137:   color: #746b60;
+138:   line-height: 1.45;
+139:   min-height: 34px;
+140:   margin: 4px 0 10px;
+141: }
+142: .pr-card-price {
+143:   display: flex;
+144:   align-items: baseline;
+145:   gap: 3px;
+146:   margin-top: 4px;
+147: }
+148: .pr-amount {
+149:   font-family: "Instrument Serif", Georgia, serif;
+150:   font-size: 36px;
+151:   font-weight: 400;
+152:   color: #f2ede6;
+153:   letter-spacing: -1.5px;
+154:   font-style: italic;
+155: }
+156: .pr-period {
+157:   font-family: "JetBrains Mono", monospace;
+158:   font-size: 11px;
+159:   color: #746b60;
+160: }
+161: .pr-card-rate {
+162:   font-family: "JetBrains Mono", monospace;
+163:   font-size: 11px;
+164:   color: #e8572a;
+165:   letter-spacing: 0.5px;
+166:   margin: 6px 0 12px;
+167: }
+168: .pr-card-highlights {
+169:   list-style: none;
+170:   padding: 0;
+171:   margin: 0 0 14px;
+172:   display: grid;
+173:   gap: 8px;
+174: }
+175: .pr-card-highlight-item {
+176:   font-family: "DM Sans", sans-serif;
+177:   font-size: 12px;
+178:   font-weight: 400;
+179:   color: #b5ab9d;
+180:   line-height: 1.35;
+181:   padding: 6px 0;
+182:   border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+183: }
+184: .pr-card-highlight-item:last-child {
+185:   border-bottom: none;
+186: }
+187: .pr-card-actions {
+188:   margin-top: auto;
+189: }
+190: .pr-card-cta-secondary {
+191:   display: block;
+192:   text-align: center;
+193:   margin-top: 10px;
+194:   font-family: "JetBrains Mono", monospace;
+195:   font-size: 10px;
+196:   letter-spacing: 0.8px;
+197:   text-transform: lowercase;
+198:   color: #9b9183;
+199:   text-decoration: none;
+200: }
+201: .pr-card-cta-secondary:hover {
+202:   color: #f2ede6;
+203: }
+204: .pr-card-cta {
+205:   display: block;
+206:   text-align: center;
+207:   padding: 12px 16px;
+208:   border-radius: 100px;
+209:   font-family: "JetBrains Mono", monospace;
+210:   font-size: 10px;
+211:   letter-spacing: 1px;
+212:   text-decoration: none;
+213:   text-transform: lowercase;
+214:   transition: all 0.25s;
+215:   margin-top: auto;
+216: }
+217: .pr-cta-ghost {
+218:   background: transparent;
+219:   color: #b5ab9d;
+220:   border: 1px solid rgba(255, 255, 255, 0.1);
+221: }
+222: .pr-cta-ghost:hover {
+223:   color: #f2ede6;
+224:   border-color: rgba(255, 255, 255, 0.2);
+225: }
+226: .pr-cta-primary {
+227:   background: #e8572a;
+228:   color: #060606;
+229: }
+230: .pr-cta-primary:hover {
+231:   background: #ff6b3d;
+232: }
+233: .pr-cta-accent {
+234:   background: transparent;
+235:   color: #e8572a;
+236:   border: 1px solid rgba(232, 87, 42, 0.3);
+237: }
+238: .pr-cta-accent:hover {
+239:   background: rgba(232, 87, 42, 0.08);
+240: }
+241: 
+242: /* section headings */
+243: .pr-section-h {
+244:   font-family: "Instrument Serif", Georgia, serif;
+245:   font-weight: 400;
+246:   font-size: 32px;
+247:   letter-spacing: -1px;
+248:   color: #f2ede6;
+249:   margin-bottom: 16px;
+250: }
+251: .pr-section-sub {
+252:   font-family: "DM Sans", sans-serif;
+253:   font-size: 14px;
+254:   font-weight: 300;
+255:   color: #b5ab9d;
+256:   margin-bottom: 32px;
+257:   line-height: 1.6;
+258: }
+259: 
+260: /* capabilities comparison table */
+261: .pr-capabilities-wrap {
+262:   margin-bottom: 100px;
+263: }
+264: .pr-capabilities-eyebrow {
+265:   font-family: "JetBrains Mono", monospace;
+266:   font-size: 10px;
+267:   color: #746b60;
+268:   letter-spacing: 4px;
+269:   text-transform: uppercase;
+270:   text-align: center;
+271:   margin-bottom: 40px;
+272: }
+273: .pr-cap-table {
+274:   width: 100%;
+275:   border-collapse: collapse;
+276:   font-family: "DM Sans", sans-serif;
+277:   min-width: 700px;
+278: }
+279: .pr-cap-th-label {
+280:   padding: 14px 24px 14px 0;
+281:   font-size: 10px;
+282:   font-weight: 400;
+283:   color: #746b60;
+284:   text-align: left;
+285:   min-width: 220px;
+286:   font-family: "JetBrains Mono", monospace;
+287:   letter-spacing: 0.5px;
+288:   text-transform: uppercase;
+289:   border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+290: }
+291: .pr-cap-th-plan {
+292:   padding: 14px 16px;
+293:   text-align: center;
+294:   min-width: 120px;
+295:   font-family: "JetBrains Mono", monospace;
+296:   font-size: 9px;
+297:   letter-spacing: 2.5px;
+298:   color: #746b60;
+299:   text-transform: uppercase;
+300:   font-weight: 400;
+301:   border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+302: }
+303: .pr-cap-th-pop {
+304:   color: #e8572a;
+305:   border-bottom: 2px solid #e8572a !important;
+306: }
+307: .pr-cap-cat-row td {
+308:   padding: 28px 0 10px;
+309:   font-family: "Instrument Serif", Georgia, serif;
+310:   font-style: italic;
+311:   font-size: 20px;
+312:   color: #f2ede6;
+313:   border-top: 1px solid rgba(255, 255, 255, 0.06);
+314:   font-weight: 400;
+315: }
+316: .pr-cap-row {
+317:   border-bottom: 1px solid rgba(255, 255, 255, 0.025);
+318: }
+319: .pr-cap-row:hover {
+320:   background: rgba(255, 255, 255, 0.012);
+321: }
+322: .pr-cap-td-label {
+323:   padding: 13px 24px 13px 0;
+324:   font-size: 13px;
+325:   color: #b5ab9d;
+326:   font-weight: 300;
+327: }
+328: .pr-cap-td {
+329:   padding: 13px 16px;
+330:   text-align: center;
+331:   font-size: 12px;
+332:   color: #b5ab9d;
+333: }
+334: .pr-cap-td-pop {
+335:   background: rgba(232, 87, 42, 0.025);
+336: }
+337: .pr-cap-check {
+338:   color: #5cd9a4;
+339:   font-size: 15px;
+340:   font-weight: 700;
+341: }
+342: .pr-cap-dash {
+343:   color: #2a2520;
+344:   font-size: 16px;
+345:   font-weight: 300;
+346: }
+347: .pr-cap-text {
+348:   color: #b5ab9d;
+349:   font-size: 11px;
+350:   line-height: 1.4;
+351:   display: block;
+352: }
+353: .pr-cap-cta-row td {
+354:   padding: 28px 16px;
+355:   border-top: 1px solid rgba(255, 255, 255, 0.06);
+356: }
+357: .pr-cap-cta-btn {
+358:   display: inline-block;
+359:   padding: 8px 20px;
+360:   font-family: "JetBrains Mono", monospace;
+361:   font-size: 9px;
+362:   letter-spacing: 1.5px;
+363:   text-transform: lowercase;
+364:   color: #e8572a;
+365:   border: 1px solid rgba(232, 87, 42, 0.3);
+366:   border-radius: 6px;
+367:   transition: all 0.2s;
+368:   white-space: nowrap;
+369: }
+370: .pr-cap-cta-btn:hover {
+371:   background: rgba(232, 87, 42, 0.1);
+372:   border-color: #e8572a;
+373: }
+374: .pr-cap-footer {
+375:   margin-top: 20px;
+376:   padding-top: 16px;
+377:   border-top: 1px solid rgba(255, 255, 255, 0.04);
+378: }
+379: .pr-cap-footer p {
+380:   font-family: "DM Sans", sans-serif;
+381:   font-size: 11px;
+382:   color: #3d3830;
+383:   margin-bottom: 4px;
+384:   line-height: 1.5;
+385: }
+386: 
+387: /* comparison table */
+388: .pr-compare-wrap {
+389:   margin-bottom: 80px;
+390: }
+391: .pr-table-scroll {
+392:   overflow-x: auto;
+393:   -webkit-overflow-scrolling: touch;
+394: }
+395: .pr-table {
+396:   width: 100%;
+397:   border-collapse: collapse;
+398:   font-family: "DM Sans", sans-serif;
+399:   min-width: 600px;
+400: }
+401: .pr-table thead tr {
+402:   border-bottom: 2px solid rgba(255, 255, 255, 0.08);
+403: }
+404: .pr-th-feature {
+405:   padding: 16px 16px 16px 0;
+406:   font-size: 11px;
+407:   font-weight: 400;
+408:   color: #746b60;
+409:   text-align: left;
+410:   min-width: 180px;
+411:   font-family: "JetBrains Mono", monospace;
+412:   letter-spacing: 0.5px;
+413: }
+414: .pr-th-plan {
+415:   padding: 16px 12px;
+416:   text-align: center;
+417:   min-width: 120px;
+418: }
+419: .pr-th-pop {
+420:   background: rgba(232, 87, 42, 0.04);
+421: }
+422: .pr-th-name {
+423:   font-family: "Instrument Serif", Georgia, serif;
+424:   font-size: 16px;
+425:   color: #f2ede6;
+426:   letter-spacing: -0.3px;
+427:   margin-bottom: 2px;
+428: }
+429: .pr-th-price {
+430:   font-family: "JetBrains Mono", monospace;
+431:   font-size: 10px;
+432:   color: #746b60;
+433: }
+434: .pr-category-row td {
+435:   padding: 16px 0 8px;
+436:   font-family: "JetBrains Mono", monospace;
+437:   font-size: 8px;
+438:   color: #3d3830;
+439:   letter-spacing: 3px;
+440:   text-transform: uppercase;
+441:   border-top: 1px solid rgba(255, 255, 255, 0.04);
+442: }
+443: .pr-row {
+444:   border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+445: }
+446: .pr-row:hover {
+447:   background: rgba(255, 255, 255, 0.01);
+448: }
+449: .pr-td-feature {
+450:   padding: 12px 16px 12px 0;
+451:   font-size: 13px;
+452:   color: #b5ab9d;
+453:   font-weight: 300;
+454: }
+455: .pr-td-val {
+456:   padding: 12px;
+457:   text-align: center;
+458:   font-size: 12px;
+459:   color: #b5ab9d;
+460: }
+461: .pr-td-pop {
+462:   background: rgba(232, 87, 42, 0.02);
+463: }
+464: .pr-check {
+465:   color: #5cd9a4;
+466:   font-size: 14px;
+467:   font-weight: 600;
+468: }
+469: .pr-cross {
+470:   color: #3d3830;
+471:   font-size: 14px;
+472: }
+473: .pr-val {
+474:   color: #b5ab9d;
+475:   font-size: 12px;
+476: }
+477: 
+478: /* add-ons */
+479: .pr-addons {
+480:   margin-bottom: 80px;
+481:   border-top: 1px solid rgba(242, 237, 230, 0.06);
+482:   padding-top: 80px;
+483: }
+484: 
+485: /* telephony */
+486: .pr-telephony {
+487:   margin-bottom: 80px;
+488: }
+489: .pr-telephony-header {
+490:   margin-bottom: 24px;
+491: }
+492: .pr-telephony-header p {
+493:   font-family: "DM Sans", sans-serif;
+494:   font-size: 14px;
+495:   font-weight: 300;
+496:   color: #b5ab9d;
+497:   line-height: 1.7;
+498:   max-width: 680px;
+499: }
+500: .pr-telephony-note {
+501:   display: flex;
+502:   align-items: flex-start;
+503:   gap: 12px;
+504:   padding: 16px 20px;
+505:   background: rgba(245, 166, 35, 0.06);
+506:   border: 1px solid rgba(245, 166, 35, 0.15);
+507:   border-radius: 8px;
+508:   margin-bottom: 24px;
+509:   font-family: "DM Sans", sans-serif;
+510:   font-size: 13px;
+511:   font-weight: 300;
+512:   color: #b5ab9d;
+513:   line-height: 1.6;
+514: }
+515: .pr-tnote-icon {
+516:   color: #f5a623;
+517:   flex-shrink: 0;
+518:   font-size: 15px;
+519:   margin-top: 1px;
+520: }
+521: .pr-twilio-table td,
+522: .pr-twilio-table th {
+523:   text-align: left;
+524: }
+525: .pr-td-note {
+526:   font-family: "JetBrains Mono", monospace;
+527:   font-size: 9px;
+528:   color: #746b60;
+529:   letter-spacing: 0.5px;
+530: }
+531: .pr-twilio-disclaimer {
+532:   font-family: "DM Sans", sans-serif;
+533:   font-size: 12px;
+534:   font-weight: 300;
+535:   color: #3d3830;
+536:   margin-top: 16px;
+537:   line-height: 1.6;
+538: }
+539: 
+540: /* cost examples */
+541: .pr-examples {
+542:   margin-bottom: 80px;
+543: }
+544: .pr-examples-grid {
+545:   display: grid;
+546:   grid-template-columns: repeat(3, 1fr);
+547:   gap: 2px;
+548:   margin-bottom: 16px;
+549: }
+550: .pr-example-card {
+551:   background: rgba(10, 10, 10, 0.9);
+552:   border: 1px solid #2a1f18;
+553:   padding: 28px 24px;
+554: }
+555: .pr-example-card:first-child {
+556:   border-radius: 12px 0 0 12px;
+557: }
+558: .pr-example-card:last-child {
+559:   border-radius: 0 12px 12px 0;
+560: }
+561: .pr-ex-scenario {
+562:   font-family: "DM Sans", sans-serif;
+563:   font-size: 14px;
+564:   font-weight: 500;
+565:   color: #f2ede6;
+566:   margin-bottom: 6px;
+567:   line-height: 1.4;
+568: }
+569: .pr-ex-plan {
+570:   font-family: "JetBrains Mono", monospace;
+571:   font-size: 9px;
+572:   color: #746b60;
+573:   letter-spacing: 1px;
+574:   margin-bottom: 20px;
+575: }
+576: .pr-ex-rows {
+577:   display: flex;
+578:   flex-direction: column;
+579:   gap: 0;
+580: }
+581: .pr-ex-row {
+582:   display: flex;
+583:   justify-content: space-between;
+584:   align-items: center;
+585:   padding: 9px 0;
+586:   border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+587:   font-family: "DM Sans", sans-serif;
+588:   font-size: 12px;
+589:   font-weight: 300;
+590:   color: #746b60;
+591:   gap: 12px;
+592: }
+593: .pr-ex-row span:last-child {
+594:   color: #b5ab9d;
+595:   white-space: nowrap;
+596: }
+597: .pr-ex-row:last-child {
+598:   border-bottom: none;
+599: }
+600: .pr-ex-total {
+601:   border-top: 1px solid rgba(232, 87, 42, 0.15) !important;
+602:   margin-top: 4px;
+603:   padding-top: 12px !important;
+604: }
+605: .pr-ex-total span {
+606:   color: #f2ede6 !important;
+607:   font-weight: 500;
+608:   font-size: 14px !important;
+609: }
+610: .pr-ex-per-call span {
+611:   color: #e8572a !important;
+612: }
+613: .pr-examples-note {
+614:   font-family: "DM Sans", sans-serif;
+615:   font-size: 11px;
+616:   font-weight: 300;
+617:   color: #3d3830;
+618: }
+619: 
+620: /* FAQ strip */
+621: .pr-faq-strip {
+622:   display: flex;
+623:   align-items: center;
+624:   justify-content: space-between;
+625:   gap: 32px;
+626:   padding: 40px 48px;
+627:   background: rgba(232, 87, 42, 0.04);
+628:   border: 1px solid rgba(232, 87, 42, 0.1);
+629:   border-radius: 16px;
+630:   flex-wrap: wrap;
+631: }
+632: .pr-faq-strip-text h3 {
+633:   font-family: "Instrument Serif", Georgia, serif;
+634:   font-weight: 400;
+635:   font-size: 24px;
+636:   letter-spacing: -0.5px;
+637:   color: #f2ede6;
+638:   margin-bottom: 6px;
+639: }
+640: .pr-faq-strip-text p {
+641:   font-family: "DM Sans", sans-serif;
+642:   font-size: 13px;
+643:   font-weight: 300;
+644:   color: #b5ab9d;
+645:   line-height: 1.6;
+646: }
+647: .pr-faq-strip-btns {
+648:   display: flex;
+649:   gap: 12px;
+650:   flex-wrap: wrap;
+651: }
+652: .pr-faq-btn {
+653:   font-family: "JetBrains Mono", monospace;
+654:   font-size: 10px;
+655:   letter-spacing: 1px;
+656:   text-decoration: none;
+657:   padding: 11px 24px;
+658:   border-radius: 100px;
+659:   transition: all 0.25s;
+660:   text-transform: lowercase;
+661: }
+662: .pr-faq-primary {
+663:   background: #e8572a;
+664:   color: #060606;
+665: }
+666: .pr-faq-primary:hover {
+667:   background: #ff6b3d;
+668: }
+669: .pr-faq-ghost {
+670:   background: transparent;
+671:   color: #b5ab9d;
+672:   border: 1px solid rgba(255, 255, 255, 0.1);
+673: }
+674: .pr-faq-ghost:hover {
+675:   color: #f2ede6;
+676:   border-color: rgba(255, 255, 255, 0.2);
+677: }
+678: 
+679: /* ─ Responsive ─ */
+680: @media (max-width: 1024px) {
+681:   .pr-cards {
+682:     grid-template-columns: repeat(2, 1fr);
+683:   }
+684:   .pr-card:first-child {
+685:     border-radius: 16px 0 0 0;
+686:   }
+687:   .pr-card:nth-child(2) {
+688:     border-radius: 0 16px 0 0;
+689:   }
+690:   .pr-card:nth-child(3) {
+691:     border-radius: 0 0 0 16px;
+692:   }
+693:   .pr-card:last-child {
+694:     border-radius: 0 0 16px 0;
+695:   }
+696:   .pr-examples-grid {
+697:     grid-template-columns: 1fr;
+698:   }
+699:   .pr-example-card:first-child,
+700:   .pr-example-card:last-child,
+701:   .pr-example-card {
+702:     border-radius: 8px;
+703:   }
+704: }
+705: @media (max-width: 768px) {
+706:   .pr-main {
+707:     padding: 96px 24px 72px;
+708:   }
+709:   .pr-hero h1 {
+710:     letter-spacing: -1.5px;
+711:   }
+712:   .pr-cards {
+713:     grid-template-columns: 1fr 1fr;
+714:     gap: 10px;
+715:   }
+716:   .pr-card,
+717:   .pr-card:first-child,
+718:   .pr-card:nth-child(2),
+719:   .pr-card:nth-child(3),
+720:   .pr-card:last-child {
+721:     border-radius: 12px;
+722:   }
+723:   .pr-section-h {
+724:     font-size: 24px;
+725:   }
+726:   .pr-faq-strip {
+727:     padding: 28px 24px;
+728:   }
+729:   .pr-faq-strip-btns {
+730:     width: 100%;
+731:   }
+732:   .pr-faq-btn {
+733:     flex: 1;
+734:     text-align: center;
+735:   }
+736: }
+737: @media (max-width: 600px) {
+738:   .pr-main {
+739:     padding: 88px 16px 56px;
+740:   }
+741:   .pr-cards {
+742:     grid-template-columns: 1fr;
+743:     gap: 10px;
+744:   }
+745:   .pr-card {
+746:     border-radius: 12px !important;
+747:   }
+748:   .pr-hero-note {
+749:     flex-direction: column;
+750:     gap: 6px;
+751:   }
+752:   .pr-hero-note span:nth-child(even) {
+753:     display: none;
+754:   }
+755: }
+756: @media (max-width: 400px) {
+757:   .pr-main {
+758:     padding: 80px 14px 48px;
+759:   }
+760:   .pr-card {
+761:     padding: 28px 20px;
+762:   }
+763:   .pr-amount {
+764:     font-size: 28px;
+765:   }
+766: }
+767: 
+768: @media (min-width: 1000px) {
+769:   .pr-card--growth .pr-card-highlights {
+770:     grid-template-columns: 1fr 1fr;
+771:     column-gap: 20px;
+772:     row-gap: 6px;
+773:   }
+774: }
+775: 
+776: /* Pricing add-ons table helpers */
+777: .pr-addon-free-cell {
+778:   text-align: left;
+779:   font-size: 12px;
+780: }
+781: 
+782: .pr-addon-price {
+783:   color: #e8572a;
+784:   font-family: "JetBrains Mono", monospace;
+785:   font-size: 12px;
+786: }
+
+===== app/pricing/components =====
+app/pricing/components/PricingAddOns.js
+app/pricing/components/PricingCapabilities.js
+app/pricing/components/PricingComparisonTable.js
+app/pricing/components/PricingCostExamples.js
+app/pricing/components/PricingFaqStrip.js
+app/pricing/components/PricingHero.js
+app/pricing/components/PricingPlanCards.js
+app/pricing/components/PricingTelephonyCosts.js
+
+===== app/pricing/components/PricingAddOns.js =====
+1: import { ADD_ONS } from "../pricingPageContent";
+2: 
+3: export default function PricingAddOns() {
+4:   return (
+5:     <div className="pr-addons">
+6:       <h2 className="pr-section-h">Add-ons &amp; metered charges</h2>
+7:       <p className="pr-section-sub">
+8:         These charges stack on top of your base platform fee and per-minute
+9:         rate. You only pay for what you use — no charge if the feature is not
+10:         active.
+11:       </p>
+12:       <div className="pr-table-scroll">
+13:         <table className="pr-table pr-twilio-table">
+14:           <thead>
+15:             <tr>
+16:               <th>Add-on</th>
+17:               <th>Free allowance</th>
+18:               <th>Price</th>
+19:               <th>Notes</th>
+20:             </tr>
+21:           </thead>
+22:           <tbody>
+23:             {ADD_ONS.map((row) => (
+24:               <tr key={row.name} className="pr-row">
+25:                 <td className="pr-td-feature">
+26:                   <strong>{row.name}</strong>
+27:                 </td>
+28:                 <td className="pr-td-val pr-addon-free-cell">{row.free}</td>
+29:                 <td>
+30:                   <strong className="pr-addon-price">{row.price}</strong>
+31:                 </td>
+32:                 <td className="pr-td-note">{row.note}</td>
+33:               </tr>
+34:             ))}
+35:           </tbody>
+36:         </table>
+37:       </div>
+38:       <p className="pr-twilio-disclaimer">
+39:         Add-on usage is tracked per call and billed monthly with your regular
+40:         invoice. KB retrieval and Memory charges apply only to minutes where the
+41:         feature is actively engaged.
+42:       </p>
+43:     </div>
+44:   );
+45: }
+
+===== app/pricing/components/PricingCapabilities.js =====
+1: import { Fragment } from "react";
+2: import {
+3:   CAPABILITIES,
+4:   CAPABILITY_CTAS,
+5:   PLAN_NAMES,
+6: } from "../pricingPageContent";
+7: import { CapVal } from "../pricingValueRenderers";
+8: 
+9: export default function PricingCapabilities() {
+10:   return (
+11:     <div className="pr-capabilities-wrap">
+12:       <p className="pr-capabilities-eyebrow">
+13:         Compare plans across capabilities.
+14:       </p>
+15:       <div className="pr-table-scroll">
+16:         <table className="pr-cap-table">
+17:           <thead>
+18:             <tr>
+19:               <th className="pr-cap-th-label">Capability</th>
+20:               {PLAN_NAMES.map((plan) => (
+21:                 <th
+22:                   key={plan}
+23:                   className={`pr-cap-th-plan${plan === "Growth" ? " pr-cap-th-pop" : ""}`}
+24:                 >
+25:                   {plan.toUpperCase()}
+26:                 </th>
+27:               ))}
+28:             </tr>
+29:           </thead>
+30:           <tbody>
+31:             {CAPABILITIES.map((section) => (
+32:               <Fragment key={section.cat}>
+33:                 <tr className="pr-cap-cat-row">
+34:                   <td colSpan={5}>{section.cat}</td>
+35:                 </tr>
+36:                 {section.rows.map((row) => (
+37:                   <tr key={row.label} className="pr-cap-row">
+38:                     <td className="pr-cap-td-label">{row.label}</td>
+39:                     {row.vals.map((val, index) => (
+40:                       <td
+41:                         key={`${row.label}-${index}`}
+42:                         className={`pr-cap-td${index === 1 ? " pr-cap-td-pop" : ""}`}
+43:                       >
+44:                         <CapVal value={val} />
+45:                       </td>
+46:                     ))}
+47:                   </tr>
+48:                 ))}
+49:               </Fragment>
+50:             ))}
+51: 
+52:             <tr className="pr-cap-cta-row">
+53:               <td />
+54:               {CAPABILITY_CTAS.map((cta, index) => (
+55:                 <td
+56:                   key={cta.label + index}
+57:                   className={`pr-cap-td${index === 1 ? " pr-cap-td-pop" : ""}`}
+58:                 >
+59:                   <a href={cta.href} className="pr-cap-cta-btn">
+60:                     {cta.label}
+61:                   </a>
+62:                 </td>
+63:               ))}
+64:             </tr>
+65:           </tbody>
+66:         </table>
+67:       </div>
+68:       <div className="pr-cap-footer">
+69:         <p>
+70:           Higher tiers include everything in lower tiers unless noted. Feature
+71:           set subject to product updates.
+72:         </p>
+73:         <p>
+74:           all plans include voice, LLM, and emotion engine &nbsp;·&nbsp; prices
+75:           excl. 18% GST
+76:         </p>
+77:       </div>
+78:     </div>
+79:   );
+80: }
+
+===== app/pricing/components/PricingComparisonTable.js =====
+1: import { Fragment } from "react";
+2: import { FEATURE_ROWS, PLANS } from "../pricingPageContent";
+3: import { CheckIcon } from "../pricingValueRenderers";
+4: 
+5: export default function PricingComparisonTable() {
+6:   return (
+7:     <div className="pr-compare-wrap" id="full-comparison">
+8:       <h2 className="pr-section-h">Full feature comparison</h2>
+9:       <div className="pr-table-scroll">
+10:         <table className="pr-table">
+11:           <thead>
+12:             <tr>
+13:               <th className="pr-th-feature">Feature</th>
+14:               {PLANS.map((plan) => (
+15:                 <th
+16:                   key={plan.name}
+17:                   className={`pr-th-plan${plan.badge ? " pr-th-pop" : ""}`}
+18:                 >
+19:                   <div className="pr-th-name">{plan.name}</div>
+20:                   <div className="pr-th-price">
+21:                     {plan.price}
+22:                     {plan.period}
+23:                   </div>
+24:                 </th>
+25:               ))}
+26:             </tr>
+27:           </thead>
+28:           <tbody>
+29:             {FEATURE_ROWS.map((row, index) => {
+30:               const previousCategory =
+31:                 index > 0 ? FEATURE_ROWS[index - 1].category : null;
+32: 
+33:               return (
+34:                 <Fragment key={row.label}>
+35:                   {row.category !== previousCategory && (
+36:                     <tr className="pr-category-row">
+37:                       <td colSpan={5}>{row.category}</td>
+38:                     </tr>
+39:                   )}
+40:                   <tr className="pr-row">
+41:                     <td className="pr-td-feature">{row.label}</td>
+42:                     {PLANS.map((plan) => (
+43:                       <td
+44:                         key={plan.name}
+45:                         className={`pr-td-val${plan.badge ? " pr-td-pop" : ""}`}
+46:                       >
+47:                         <CheckIcon value={plan.features[row.label]} />
+48:                       </td>
+49:                     ))}
+50:                   </tr>
+51:                 </Fragment>
+52:               );
+53:             })}
+54:           </tbody>
+55:         </table>
+56:       </div>
+57:     </div>
+58:   );
+59: }
+
+===== app/pricing/components/PricingCostExamples.js =====
+1: import { COST_EXAMPLES } from "../pricingPageContent";
+2: 
+3: export default function PricingCostExamples() {
+4:   return (
+5:     <div className="pr-examples">
+6:       <h2 className="pr-section-h">Total cost estimates</h2>
+7:       <p className="pr-section-sub">
+8:         Platform + Twilio combined, for common Indian deployment scenarios.
+9:       </p>
+10:       <div className="pr-examples-grid">
+11:         {COST_EXAMPLES.map((example) => (
+12:           <div key={example.scenario} className="pr-example-card">
+13:             <div className="pr-ex-scenario">{example.scenario}</div>
+14:             <div className="pr-ex-plan">
+15:               Plan: <strong>{example.plan}</strong>
+16:             </div>
+17:             <div className="pr-ex-rows">
+18:               <div className="pr-ex-row">
+19:                 <span>Platform fee</span>
+20:                 <span>{example.planCost}</span>
+21:               </div>
+22:               <div className="pr-ex-row">
+23:                 <span>
+24:                   Agni usage ({example.agniMinutes} × {example.agniRate})
+25:                 </span>
+26:                 <span>{example.agniUsage}</span>
+27:               </div>
+28:               <div className="pr-ex-row">
+29:                 <span>
+30:                   Twilio ({example.twilioMinutes} × {example.twilioRate})
+31:                 </span>
+32:                 <span>{example.twilioUsage}</span>
+33:               </div>
+34:               <div className="pr-ex-row pr-ex-total">
+35:                 <span>Total / month</span>
+36:                 <span>{example.totalMonthly}</span>
+37:               </div>
+38:               <div className="pr-ex-row pr-ex-per-call">
+39:                 <span>Effective cost per call</span>
+40:                 <span>{example.perCall}</span>
+41:               </div>
+42:             </div>
+43:           </div>
+44:         ))}
+45:       </div>
+46:       <p className="pr-examples-note">
+47:         * Estimates assume ~4 min average call duration. Actual costs vary. All
+48:         figures excl. GST.
+49:       </p>
+50:     </div>
+51:   );
+52: }
+
+===== app/pricing/components/PricingFaqStrip.js =====
+1: export default function PricingFaqStrip() {
+2:   return (
+3:     <div className="pr-faq-strip">
+4:       <div className="pr-faq-strip-text">
+5:         <h3>Still have pricing questions?</h3>
+6:         <p>Read the full pricing FAQ or talk to our team for a custom quote.</p>
+7:       </div>
+8:       <div className="pr-faq-strip-btns">
+9:         <a href="/faq#pricing" className="pr-faq-btn pr-faq-ghost">
+10:           Read pricing FAQ
+11:         </a>
+12:         <a href="mailto:info@ravan.ai" className="pr-faq-btn pr-faq-primary">
+13:           Get a custom quote
+14:         </a>
+15:       </div>
+16:     </div>
+17:   );
+18: }
+
+===== app/pricing/components/PricingHero.js =====
+1: export default function PricingHero() {
+2:   return (
+3:     <div className="pr-hero">
+4:       <span className="pr-eyebrow">
+5:         Transparent pricing · No dollar conversions
+6:       </span>
+7:       <h1>
+8:         Simple, honest
+9:         <br />
+10:         <em>pricing in ₹</em>
+11:       </h1>
+12:       <p>
+13:         Platform fee + per-minute usage + optional metered add-ons. No hidden
+14:         charges. Twilio telephony costs shown separately so you always know the
+15:         full picture.
+16:       </p>
+17:       <div className="pr-hero-note">
+18:         <span>All prices exclude 18% GST</span>
+19:         <span>·</span>
+20:         <span>No credit card to start</span>
+21:         <span>·</span>
+22:         <span>Cancel anytime</span>
+23:       </div>
+24:     </div>
+25:   );
+26: }
+
+===== app/pricing/components/PricingPlanCards.js =====
+1: import { PLANS } from "../pricingPageContent";
+2: 
+3: export default function PricingPlanCards() {
+4:   return (
+5:     <div className="pr-cards">
+6:       {PLANS.map((plan) => (
+7:         <div
+8:           key={plan.name}
+9:           className={`pr-card pr-card--${plan.name.toLowerCase()}${plan.badge ? " pr-card-pop" : ""}`}
+10:         >
+11:           {plan.badge && <span className="pr-badge">{plan.badge}</span>}
+12:           {plan.highlight && (
+13:             <span className="pr-highlight">{plan.highlight}</span>
+14:           )}
+15: 
+16:           <div className="pr-card-name">{plan.name}</div>
+17:           <div className="pr-card-desc">{plan.desc}</div>
+18: 
+19:           <div className="pr-card-price">
+20:             <span className="pr-amount">{plan.price}</span>
+21:             <span className="pr-period">{plan.period}</span>
+22:           </div>
+23: 
+24:           <div className="pr-card-rate">{plan.rate}</div>
+25: 
+26:           <ul className="pr-card-highlights">
+27:             {plan.highlightFeatures.map((feature) => (
+28:               <li key={feature} className="pr-card-highlight-item">
+29:                 {feature}
+30:               </li>
+31:             ))}
+32:           </ul>
+33: 
+34:           <div className="pr-card-actions">
+35:             <a
+36:               href={plan.ctaHref}
+37:               className={`pr-card-cta pr-cta-${plan.ctaStyle}`}
+38:               target={plan.ctaHref.startsWith("http") ? "_blank" : undefined}
+39:               rel={plan.ctaHref.startsWith("http") ? "noopener" : undefined}
+40:             >
+41:               {plan.cta}
+42:             </a>
+43:             <a href={plan.secondaryCtaHref} className="pr-card-cta-secondary">
+44:               {plan.secondaryCta}
+45:             </a>
+46:           </div>
+47:         </div>
+48:       ))}
+49:     </div>
+50:   );
+51: }
+
+===== app/pricing/components/PricingTelephonyCosts.js =====
+1: import { TWILIO_COSTS } from "../pricingPageContent";
+2: 
+3: export default function PricingTelephonyCosts() {
+4:   return (
+5:     <div className="pr-telephony">
+6:       <div className="pr-telephony-header">
+7:         <h2 className="pr-section-h">Telephony costs (separate)</h2>
+8:         <p>
+9:           Agni&apos;s per-minute rate covers AI processing — voice, LLM, emotion
+10:           engine. <strong>The actual phone call</strong> (PSTN connection) is
+11:           billed separately by your telephony provider. Most customers use
+12:           Twilio or Airtel India.
+13:         </p>
+14:       </div>
+15: 
+16:       <div className="pr-telephony-note">
+17:         <span className="pr-tnote-icon">ℹ</span>
+18:         <span>
+19:           You connect your own Twilio account to Agni. Twilio bills you directly
+20:           for call minutes and phone numbers. These costs do{" "}
+21:           <strong>not</strong> pass through Ravan.ai.
+22:         </span>
+23:       </div>
+24: 
+25:       <div className="pr-table-scroll">
+26:         <table className="pr-table pr-twilio-table">
+27:           <thead>
+28:             <tr>
+29:               <th>Call type</th>
+30:               <th>Agni platform fee</th>
+31:               <th>Twilio charge</th>
+32:               <th>Notes</th>
+33:             </tr>
+34:           </thead>
+35:           <tbody>
+36:             {TWILIO_COSTS.map((row) => (
+37:               <tr key={row.type} className="pr-row">
+38:                 <td className="pr-td-feature">{row.type}</td>
+39:                 <td>
+40:                   <span className="pr-cross">{row.agni}</span>
+41:                 </td>
+42:                 <td>
+43:                   <strong>{row.twilio}</strong>
+44:                 </td>
+45:                 <td className="pr-td-note">{row.note}</td>
+46:               </tr>
+47:             ))}
+48:           </tbody>
+49:         </table>
+50:       </div>
+51: 
+52:       <p className="pr-twilio-disclaimer">
+53:         Twilio prices are estimates. Actual rates depend on your Twilio
+54:         contract, destination, and traffic volume. Airtel India and other Indian
+55:         carriers may have different rate cards — contact us for a comparison.
+56:       </p>
+57:     </div>
+58:   );
+59: }
+
+===== app/pricing/pricingData.js =====
+1: export const MAX_PUBLIC_RATE = 9.99;
+2: export const MIN_PUBLIC_RATE = 7;
+3: 
+4: export const PRICING_TIERS = [
+5:   { name: "Starter", base: 2999, included: 300, rate: 9.5, minMinutes: 300 },
+6:   { name: "Growth", base: 5999, included: 1000, rate: 8.75, minMinutes: 1000 },
+7:   { name: "Scale", base: 12999, included: 2500, rate: 8, minMinutes: 2500 },
+8:   {
+9:     name: "Enterprise",
+10:     base: null,
+11:     included: null,
+12:     rate: 7,
+13:     minMinutes: 10000,
+14:   },
+15: ];
+16: 
+17: export const PRICING_TIER_BY_NAME = Object.fromEntries(
+18:   PRICING_TIERS.map((tier) => [tier.name, tier]),
+19: );
+20: 
+21: export function formatPricingNumber(value) {
+22:   return Number(value || 0).toLocaleString("en-IN");
+23: }
+24: 
+25: export function getPricingTier(name) {
+26:   const tier = PRICING_TIER_BY_NAME[name];
+27: 
+28:   if (!tier) {
+29:     throw new Error(`Unknown pricing tier: ${name}`);
+30:   }
+31: 
+32:   return tier;
+33: }
+34: 
+35: export function formatTierPrice(base) {
+36:   if (base == null) return "Custom";
+37:   return `₹${formatPricingNumber(base)}`;
+38: }
+39: 
+40: export function formatTierAmount(base) {
+41:   if (base == null) return "Custom";
+42:   return formatPricingNumber(base);
+43: }
+44: 
+45: export function formatTierPeriod(tier) {
+46:   return tier.base == null ? "" : "/mo";
+47: }
+48: 
+49: export function formatTierRate(tier) {
+50:   if (tier.name === "Enterprise") return `₹${tier.rate}/min`;
+51:   return `${formatPricingNumber(tier.included)} mins · ₹${tier.rate}/min overage`;
+52: }
+53: 
+54: export function formatHomeTierRate(tier) {
+55:   if (tier.name === "Enterprise") return "contact us for a quote";
+56:   return `${formatPricingNumber(tier.included)} mins included · ₹${tier.rate}/min after`;
+57: }
+58: 
+59: export function getPricingSummary(minutes) {
+60:   const tier =
+61:     [...PRICING_TIERS].reverse().find((entry) => minutes >= entry.minMinutes) ||
+62:     PRICING_TIERS[0];
+63: 
+64:   const isEnterprise = tier.name === "Enterprise";
+65:   const overage = isEnterprise ? 0 : Math.max(0, minutes - tier.included);
+66:   const overageCost = isEnterprise ? 0 : overage * tier.rate;
+67:   const total = isEnterprise ? minutes * tier.rate : tier.base + overageCost;
+68:   const savings = Math.max(
+69:     0,
+70:     Math.round((1 - tier.rate / MAX_PUBLIC_RATE) * 100),
+71:   );
+72:   const barPct = Math.round(
+73:     Math.max(
+74:       5,
+75:       Math.min(
+76:         100,
+77:         (1 -
+78:           (tier.rate - MIN_PUBLIC_RATE) / (MAX_PUBLIC_RATE - MIN_PUBLIC_RATE)) *
+79:           100,
+80:       ),
+81:     ),
+82:   );
+83: 
+84:   return {
+85:     tier,
+86:     isEnterprise,
+87:     minutes,
+88:     overage,
+89:     overageCost,
+90:     total,
+91:     displayRate: tier.rate,
+92:     savings,
+93:     barPct,
+94:   };
+95: }
+
+===== app/pricing/pricingPageContent.js =====
+1: import {
+2:   formatPricingNumber,
+3:   formatTierPeriod,
+4:   formatTierPrice,
+5:   formatTierRate,
+6:   getPricingTier,
+7: } from "./pricingData";
+8: 
+9: const RAW_PLANS = [
+10:   {
+11:     name: "Starter",
+12:     desc: "Perfect for founders testing voice AI for the first time.",
+13:     cta: "Start free",
+14:     ctaHref: "https://app.ravan.ai/",
+15:     ctaStyle: "ghost",
+16:     secondaryCta: "Compare features",
+17:     secondaryCtaHref: "#full-comparison",
+18:     highlightFeatures: [
+19:       "1 AI agent",
+20:       "5 concurrent calls",
+21:       "Hindi + English",
+22:       "Basic analytics dashboard",
+23:       "Email support",
+24:     ],
+25:     features: {
+26:       "AI agents": "1",
+27:       "Included minutes": "300 mins",
+28:       "Concurrent calls": "5",
+29:       "Knowledge bases": "2 included",
+30:       Languages: "Hindi + English",
+31:       Voices: "28 (Thunder Emotion)",
+32:       "Voicemail detection": "✓",
+33:       "Post-call summary": "✓",
+34:       "Post-call sentiment": "✓",
+35:       "Webhook notifications": "✓",
+36:       "Analytics dashboard": "Basic",
+37:       "Campaigns (outbound)": "✗",
+38:       "Call transfer": "✗",
+39:       "IVR / press-digit": "✗",
+40:       "Custom functions": "✗",
+41:       "Calendar integration": "✗",
+42:       "Call recording": "✗",
+43:       "Agent memory": "✗",
+44:       "REST API access": "✗",
+45:       "Inbound routing": "✗",
+46:       "SLA guarantee": "✗",
+47:       Support: "Email",
+48:     },
+49:   },
+50:   {
+51:     name: "Growth",
+52:     desc: "For teams scaling outbound calls across India.",
+53:     cta: "Start free",
+54:     ctaHref: "https://app.ravan.ai/",
+55:     ctaStyle: "primary",
+56:     badge: "Most popular",
+57:     secondaryCta: "Compare features",
+58:     secondaryCtaHref: "#full-comparison",
+59:     highlightFeatures: [
+60:       "10 AI agents",
+61:       "15 concurrent calls",
+62:       "All 10+ Indian languages",
+63:       "Call transfer",
+64:       "Custom functions API",
+65:       "GoHighLevel + Cal.com calendars",
+66:     ],
+67:     features: {
+68:       "AI agents": "10",
+69:       "Included minutes": "1,000 mins",
+70:       "Concurrent calls": "15",
+71:       "Knowledge bases": "5 included",
+72:       Languages: "All 10+ Indian languages",
+73:       Voices: "28 (Thunder Emotion)",
+74:       "Voicemail detection": "✓",
+75:       "Post-call summary": "✓",
+76:       "Post-call sentiment": "✓",
+77:       "Webhook notifications": "✓",
+78:       "Analytics dashboard": "Advanced + recordings",
+79:       "Campaigns (outbound)": "✓",
+80:       "Call transfer": "Static + Dynamic",
+81:       "IVR / press-digit": "✓",
+82:       "Custom functions": "✓ (webhook/API)",
+83:       "Calendar integration": "GoHighLevel + Cal.com",
+84:       "Call recording": "✓",
+85:       "Agent memory": "✗",
+86:       "REST API access": "✗",
+87:       "Inbound routing": "✗",
+88:       "SLA guarantee": "✗",
+89:       Support: "Priority",
+90:     },
+91:   },
+92:   {
+93:     name: "Scale",
+94:     desc: "Full API access + integrations. Built for production.",
+95:     cta: "Start free",
+96:     ctaHref: "https://app.ravan.ai/",
+97:     ctaStyle: "ghost",
+98:     highlight: "API access starts here",
+99:     secondaryCta: "Compare features",
+100:     secondaryCtaHref: "#full-comparison",
+101:     highlightFeatures: [
+102:       "100 AI agents",
+103:       "25 concurrent calls",
+104:       "REST API access",
+105:       "Inbound routing",
+106:       "Agent memory",
+107:       "Dedicated AM support",
+108:     ],
+109:     features: {
+110:       "AI agents": "100",
+111:       "Included minutes": "2,500 mins",
+112:       "Concurrent calls": "25",
+113:       "Knowledge bases": "15 included",
+114:       Languages: "All + 50+ accents",
+115:       Voices: "28 (Thunder Emotion)",
+116:       "Voicemail detection": "✓",
+117:       "Post-call summary": "✓",
+118:       "Post-call sentiment": "✓",
+119:       "Webhook notifications": "✓",
+120:       "Analytics dashboard": "Full",
+121:       "Campaigns (outbound)": "✓",
+122:       "Call transfer": "Static + Dynamic",
+123:       "IVR / press-digit": "✓",
+124:       "Custom functions": "✓ (webhook/API)",
+125:       "Calendar integration": "GoHighLevel + Cal.com",
+126:       "Call recording": "✓",
+127:       "Agent memory": "✓",
+128:       "REST API access": "✓",
+129:       "Inbound routing": "✓",
+130:       "SLA guarantee": "✗",
+131:       Support: "Dedicated AM",
+132:     },
+133:   },
+134:   {
+135:     name: "Enterprise",
+136:     desc: "Custom deployments for BFSI, NBFCs & large contact centres.",
+137:     cta: "Contact sales",
+138:     ctaHref: "mailto:info@ravan.ai",
+139:     ctaStyle: "accent",
+140:     secondaryCta: "Talk to sales",
+141:     secondaryCtaHref: "mailto:info@ravan.ai",
+142:     highlightFeatures: [
+143:       "1,000+ AI agents",
+144:       "10,000+ concurrent calls",
+145:       "SLA guarantee",
+146:       "Custom CRM + CBS integrations",
+147:       "Private cloud / on-prem options",
+148:       "24/7 dedicated support",
+149:     ],
+150:     features: {
+151:       "AI agents": "1,000+",
+152:       "Included minutes": "Custom",
+153:       "Concurrent calls": "10,000+",
+154:       "Knowledge bases": "Unlimited",
+155:       Languages: "All + custom training",
+156:       Voices: "28 + custom voices",
+157:       "Voicemail detection": "✓",
+158:       "Post-call summary": "✓",
+159:       "Post-call sentiment": "✓",
+160:       "Webhook notifications": "✓",
+161:       "Analytics dashboard": "Full + custom reports",
+162:       "Campaigns (outbound)": "✓",
+163:       "Call transfer": "Static + Dynamic",
+164:       "IVR / press-digit": "✓",
+165:       "Custom functions": "✓ (webhook/API)",
+166:       "Calendar integration": "GoHighLevel + Cal.com + custom",
+167:       "Call recording": "2-year retention",
+168:       "Agent memory": "✓",
+169:       "REST API access": "✓ + unlimited rate",
+170:       "Inbound routing": "✓",
+171:       "SLA guarantee": "✓",
+172:       Support: "24/7 dedicated",
+173:     },
+174:   },
+175: ];
+176: 
+177: export const PLANS = RAW_PLANS.map((plan) => {
+178:   const tier = getPricingTier(plan.name);
+179: 
+180:   const includedMinutesFeature =
+181:     tier.included == null
+182:       ? "Custom included minutes"
+183:       : `${formatPricingNumber(tier.included)} mins included`;
+184: 
+185:   return {
+186:     ...plan,
+187:     price: formatTierPrice(tier.base),
+188:     period: formatTierPeriod(tier),
+189:     rate: formatTierRate(tier),
+190:     highlightFeatures: [includedMinutesFeature, ...plan.highlightFeatures],
+191:   };
+192: });
+193: 
+194: export const PLAN_NAMES = PLANS.map((plan) => plan.name);
+195: 
+196: export const CAPABILITY_CTAS = PLANS.map((plan) => ({
+197:   href: plan.ctaHref,
+198:   label: plan.cta.toLowerCase(),
+199: }));
+200: 
+201: export const FEATURE_ROWS = [
+202:   { label: "AI agents", category: "Core" },
+203:   { label: "Included minutes", category: "Core" },
+204:   { label: "Concurrent calls", category: "Core" },
+205:   { label: "Knowledge bases", category: "Core" },
+206:   { label: "Languages", category: "Core" },
+207:   { label: "Voices", category: "Core" },
+208:   { label: "Voicemail detection", category: "Call settings" },
+209:   { label: "Post-call summary", category: "Call settings" },
+210:   { label: "Post-call sentiment", category: "Call settings" },
+211:   { label: "Webhook notifications", category: "Call settings" },
+212:   { label: "Analytics dashboard", category: "Call settings" },
+213:   { label: "Campaigns (outbound)", category: "Functions" },
+214:   { label: "Call transfer", category: "Functions" },
+215:   { label: "IVR / press-digit", category: "Functions" },
+216:   { label: "Custom functions", category: "Functions" },
+217:   { label: "Calendar integration", category: "Functions" },
+218:   { label: "Call recording", category: "Compliance" },
+219:   { label: "Agent memory", category: "Compliance" },
+220:   { label: "REST API access", category: "Developer" },
+221:   { label: "Inbound routing", category: "Developer" },
+222:   { label: "SLA guarantee", category: "Enterprise" },
+223:   { label: "Support", category: "Enterprise" },
+224: ];
+225: 
+226: export const CAPABILITIES = [
+227:   {
+228:     cat: "Limits & capacity",
+229:     rows: [
+230:       { label: "AI agents", vals: ["1", "10", "10", "Custom"] },
+231:       { label: "Concurrent calls", vals: ["5", "25", "30", "10,000+"] },
+232:       { label: "Knowledge bases", vals: ["2", "5", "Up to 15", "Custom"] },
+233:     ],
+234:   },
+235:   {
+236:     cat: "Voice & language",
+237:     rows: [
+238:       {
+239:         label: "Languages",
+240:         vals: ["Hindi + English", "10+ Indian", "10+ Indian", "10+ Indian"],
+241:       },
+242:       {
+243:         label: "Hinglish + dialect fine-tuning",
+244:         vals: [null, true, true, true],
+245:       },
+246:       { label: "28 voices (Thunder Emotion)", vals: [true, true, true, true] },
+247:     ],
+248:   },
+249:   {
+250:     cat: "Calls & workflows",
+251:     rows: [
+252:       { label: "Voicemail detection", vals: [true, true, true, true] },
+253:       {
+254:         label: "Post-call summary & sentiment",
+255:         vals: [true, true, true, true],
+256:       },
+257:       { label: "Webhook notifications", vals: [true, true, true, true] },
+258:       {
+259:         label: "Call transfer (static + dynamic)",
+260:         vals: [null, true, true, true],
+261:       },
+262:       { label: "IVR / press-digit flows", vals: [null, true, true, true] },
+263:       {
+264:         label: "Custom functions (webhook API)",
+265:         vals: [null, true, true, true],
+266:       },
+267:       { label: "Campaigns (outbound calling)", vals: [null, true, true, true] },
+268:       {
+269:         label: "Contact management (CSV import)",
+270:         vals: [null, true, true, true],
+271:       },
+272:       { label: "Inbound call routing", vals: [null, null, true, true] },
+273:       {
+274:         label: "Agent memory (cross-call context)",
+275:         vals: [null, null, true, true],
+276:       },
+277:     ],
+278:   },
+279:   {
+280:     cat: "Integrations & API",
+281:     rows: [
+282:       {
+283:         label: "GoHighLevel + Cal.com calendars",
+284:         vals: [null, true, true, true],
+285:       },
+286:       { label: "Full REST API access", vals: [null, null, true, true] },
+287:       { label: "API key management", vals: [null, null, true, true] },
+288:       {
+289:         label: "Twilio + custom phone providers",
+290:         vals: [null, null, true, true],
+291:       },
+292:       {
+293:         label: "Custom CRM + CBS integrations",
+294:         vals: [null, null, null, true],
+295:       },
+296:     ],
+297:   },
+298:   {
+299:     cat: "Analytics & compliance",
+300:     rows: [
+301:       {
+302:         label: "Analytics & call recordings",
+303:         vals: [
+304:           "Basic dashboard",
+305:           "Advanced + recordings",
+306:           "Advanced + recordings",
+307:           "Advanced + recordings",
+308:         ],
+309:       },
+310:       {
+311:         label: "Call recording (2-year retention)",
+312:         vals: [null, null, null, true],
+313:       },
+314:       { label: "SOC 2 / HIPAA ready", vals: [null, null, null, true] },
+315:       { label: "On-prem / private cloud", vals: [null, null, null, true] },
+316:       { label: "Unlimited API rate limits", vals: [null, null, null, true] },
+317:     ],
+318:   },
+319:   {
+320:     cat: "Support",
+321:     rows: [
+322:       { label: "Email support", vals: [true, true, true, true] },
+323:       { label: "Priority support", vals: [null, true, true, true] },
+324:       { label: "Dedicated account manager", vals: [null, null, true, true] },
+325:       { label: "Dedicated compliance team", vals: [null, null, null, true] },
+326:       { label: "Multi-org user management", vals: [null, null, null, true] },
+327:       { label: "24/7 dedicated support", vals: [null, null, null, true] },
+328:       { label: "SLA guarantee", vals: [null, null, null, true] },
+329:     ],
+330:   },
+331: ];
+332: 
+333: export const TWILIO_COSTS = [
+334:   {
+335:     type: "Outbound call (India PSTN)",
+336:     agni: "Not included",
+337:     twilio: "~₹1.08 /min",
+338:     note: "$0.013/min at current INR",
+339:   },
+340:   {
+341:     type: "Inbound call (India PSTN)",
+342:     agni: "Not included",
+343:     twilio: "~₹0.71 /min",
+344:     note: "$0.0085/min at current INR",
+345:   },
+346:   {
+347:     type: "Indian phone number (DID)",
+348:     agni: "Not included",
+349:     twilio: "~₹96 /mo",
+350:     note: "$1.15/mo per number",
+351:   },
+352:   {
+353:     type: "International calls (US/UK)",
+354:     agni: "Not included",
+355:     twilio: "~₹0.54 /min",
+356:     note: "$0.0065/min outbound",
+357:   },
+358:   {
+359:     type: "SIP trunking",
+360:     agni: "Not included",
+361:     twilio: "Custom",
+362:     note: "Enterprise plans negotiate directly",
+363:   },
+364: ];
+365: 
+366: const RAW_COST_EXAMPLES = [
+367:   {
+368:     scenario: "NBFC collections — 10,000 calls/mo",
+369:     plan: "Growth",
+370:     agniMinutes: "39,000 min overage",
+371:     agniUsage: "₹3,41,250",
+372:     twilioMinutes: "40,000 min",
+373:     twilioRate: "₹1.08/min",
+374:     twilioUsage: "₹43,200",
+375:     totalMonthly: "~₹3,90,449",
+376:     perCall: "~₹39/call",
+377:   },
+378:   {
+379:     scenario: "EdTech telesales — 5,000 calls/mo",
+380:     plan: "Growth",
+381:     agniMinutes: "14,000 min overage",
+382:     agniUsage: "₹1,22,500",
+383:     twilioMinutes: "15,000 min",
+384:     twilioRate: "₹1.08/min",
+385:     twilioUsage: "₹16,200",
+386:     totalMonthly: "~₹1,44,699",
+387:     perCall: "~₹28.9/call",
+388:   },
+389:   {
+390:     scenario: "Enterprise contact centre — 1,00,000 calls/mo",
+391:     plan: "Enterprise",
+392:     agniMinutes: "3,00,000 min",
+393:     agniUsage: "₹21,00,000",
+394:     twilioMinutes: "3,00,000 min",
+395:     twilioRate: "~₹1.08/min",
+396:     twilioUsage: "₹3,24,000",
+397:     totalMonthly: "Custom quote",
+398:     perCall: "~₹24.2/call",
+399:   },
+400: ];
+401: 
+402: export const COST_EXAMPLES = RAW_COST_EXAMPLES.map((example) => {
+403:   const tier = getPricingTier(example.plan);
+404: 
+405:   return {
+406:     ...example,
+407:     planCost: formatTierPrice(tier.base),
+408:     agniRate: `₹${tier.rate}/min`,
+409:   };
+410: });
+411: 
+412: export const ADD_ONS = [
+413:   {
+414:     name: "Extra knowledge base",
+415:     free: "2 on Starter · 5 on Growth · 15 on Scale",
+416:     price: "₹799 / KB / month",
+417:     note: "Each additional KB beyond your plan allowance",
+418:   },
+419:   {
+420:     name: "KB live retrieval",
+421:     free: "No free tier — charged per use",
+422:     price: "₹1 / min",
+423:     note: "When agent queries a KB during a live call — stacks on top of base per-min rate",
+424:   },
+425:   {
+426:     name: "Agent Memory",
+427:     free: "Available on Scale + Enterprise",
+428:     price: "₹2 / min",
+429:     note: "While Memory is active during a call — stacks on top of base per-min rate",
+430:   },
+431: ];
+
+===== app/pricing/pricingValueRenderers.js =====
+1: export function CheckIcon({ value }) {
+2:   if (value === "✓") return <span className="pr-check">✓</span>;
+3:   if (value === "✗") return <span className="pr-cross">✗</span>;
+4:   return <span className="pr-val">{value}</span>;
+5: }
+6: 
+7: export function CapVal({ value }) {
+8:   if (value === true) return <span className="pr-cap-check">✓</span>;
+9:   if (value === null) return <span className="pr-cap-dash">—</span>;
+10:   return <span className="pr-cap-text">{value}</span>;
+11: }
+
+===== Nav/Footer =====
+1: "use client";
+2: import Link from "next/link";
+3: import { useState, useEffect, useRef } from "react";
+4: 
+5: const GROUPS = [
+6:   {
+7:     label: "Product",
+8:     items: [
+9:       {
+10:         href: "/#demo",
+11:         label: "Live demo",
+12:         desc: "Try Agni right now — no signup",
+13:       },
+14:       {
+15:         href: "/#languages",
+16:         label: "Languages",
+17:         desc: "10+ Indian languages & dialects",
+18:       },
+19:       {
+20:         href: "/#features",
+21:         label: "Why Agni",
+22:         desc: "What makes us different",
+23:       },
+24:       {
+25:         href: "/#usecases",
+26:         label: "Use cases",
+27:         desc: "Sales, collections, support",
+28:       },
+29:     ],
+30:   },
+31:   { label: "Pricing", href: "/pricing" },
+32:   { label: "Case Studies", href: "/case-studies" },
+33:   {
+34:     label: "Resources",
+35:     items: [
+36:       { href: "/blog", label: "Blog", desc: "Voice AI insights for India" },
+37:       {
+38:         href: "/integrations",
+39:         label: "Integrations",
+40:         desc: "GoHighLevel, Twilio & more",
+41:       },
+42:       {
+43:         href: "/roi-calculator",
+44:         label: "ROI calculator",
+45:         desc: "Estimate your savings",
+46:       },
+47:       {
+48:         href: "https://docs.ravan.ai/",
+49:         label: "API docs",
+50:         desc: "Developer documentation",
+51:         external: true,
+52:       },
+53:     ],
+54:   },
+55:   {
+56:     label: "Company",
+57:     items: [
+58:       { href: "/faq", label: "FAQ", desc: "Common questions answered" },
+59:       { href: "/press", label: "Press", desc: "Media & press kit" },
+60:       { href: "/terms", label: "Legal", desc: "Terms, privacy & refund" },
+61:     ],
+62:   },
+63: ];
+64: 
+65: /* ─── Shared Components ─────────────────────────────────────── */
+66: 
+67: const Chevron = () => (
+68:   <svg
+69:     className="nav-chevron"
+70:     width="10"
+71:     height="6"
+72:     viewBox="0 0 10 6"
+73:     fill="none"
+74:   >
+75:     <path
+76:       d="M1 1l4 4 4-4"
+77:       stroke="currentColor"
+78:       strokeWidth="1.5"
+79:       strokeLinecap="round"
+80:       strokeLinejoin="round"
+81:     />
+82:   </svg>
+83: );
+84: 
+85: // Smart Link Router Wrapper to handle conditional navigation types cleanly
+86: function NavSmartLink({ item, className, onClick, children }) {
+87:   if (item.external) {
+88:     return (
+89:       <a
+90:         href={item.href}
+91:         className={className}
+92:         target="_blank"
+93:         rel="noopener"
+94:         onClick={onClick}
+95:       >
+96:         {children}
+97:       </a>
+98:     );
+99:   }
+100:   return (
+101:     <Link href={item.href} className={className} onClick={onClick}>
+102:       {children}
+103:     </Link>
+104:   );
+105: }
+106: 
+107: /* ─── Desktop Components ────────────────────────────────────── */
+108: 
+109: function DesktopNavItem({ group, activeGroup, onToggle, onClose }) {
+110:   if (group.href) {
+111:     return (
+112:       <Link href={group.href} className="nav-direct-link">
+113:         {group.label}
+114:       </Link>
+115:     );
+116:   }
+117: 
+118:   const isOpen = activeGroup === group.label;
+119: 
+120:   return (
+121:     <div className={`nav-group${isOpen ? " nav-group-open" : ""}`}>
+122:       <button
+123:         className="nav-group-btn"
+124:         onClick={() => onToggle(group.label)}
+125:         aria-expanded={isOpen}
+126:       >
+127:         {group.label}
+128:         <Chevron />
+129:       </button>
+130:       {isOpen && (
+131:         <div className="nav-dropdown" onClick={onClose}>
+132:           {group.items.map((item) => (
+133:             <NavSmartLink
+134:               key={item.href}
+135:               item={item}
+136:               className="nav-dropdown-item"
+137:             >
+138:               <span className="nav-dd-label">{item.label}</span>
+139:               <span className="nav-dd-desc">{item.desc}</span>
+140:             </NavSmartLink>
+141:           ))}
+142:         </div>
+143:       )}
+144:     </div>
+145:   );
+146: }
+147: 
+148: /* ─── Mobile Components ─────────────────────────────────────── */
+149: 
+150: function MobileNavItem({ group, expanded, onToggle, onClose }) {
+151:   if (group.href) {
+152:     return (
+153:       <Link href={group.href} className="nav-mobile-direct" onClick={onClose}>
+154:         {group.label}
+155:       </Link>
+156:     );
+157:   }
+158: 
+159:   return (
+160:     <div className="nav-mobile-group">
+161:       <button
+162:         className={`nav-mobile-group-btn${expanded ? " expanded" : ""}`}
+163:         onClick={() => onToggle(group.label)}
+164:       >
+165:         {group.label}
+166:         <Chevron />
+167:       </button>
+168:       {expanded && (
+169:         <div className="nav-mobile-sub">
+170:           {group.items.map((item) => (
+171:             <NavSmartLink
+172:               key={item.href}
+173:               item={item}
+174:               className="nav-mobile-sub-item"
+175:               onClick={onClose}
+176:             >
+177:               <span className="nav-dd-label">{item.label}</span>
+178:               <span className="nav-dd-desc">{item.desc}</span>
+179:             </NavSmartLink>
+180:           ))}
+181:         </div>
+182:       )}
+183:     </div>
+184:   );
+185: }
+186: 
+187: /* ─── Main Component ────────────────────────────────────────── */
+188: 
+189: export default function Nav() {
+190:   const [mobileOpen, setMobileOpen] = useState(false);
+191:   const [activeGroup, setActiveGroup] = useState(null);
+192:   const [mobileExpanded, setMobileExpanded] = useState(null);
+193:   const navRef = useRef(null);
+194: 
+195:   /* lock body scroll when mobile menu is open */
+196:   useEffect(() => {
+197:     document.body.style.overflow = mobileOpen ? "hidden" : "";
+198:     return () => {
+199:       document.body.style.overflow = "";
+200:     };
+201:   }, [mobileOpen]);
+202: 
+203:   /* close desktop dropdown when clicking outside */
+204:   useEffect(() => {
+205:     function handleClick(e) {
+206:       if (navRef.current && !navRef.current.contains(e.target)) {
+207:         setActiveGroup(null);
+208:       }
+209:     }
+210:     document.addEventListener("mousedown", handleClick);
+211:     return () => document.removeEventListener("mousedown", handleClick);
+212:   }, []);
+213: 
+214:   function toggleDesktopGroup(label) {
+215:     setActiveGroup((prev) => (prev === label ? null : label));
+216:   }
+217: 
+218:   function toggleMobileGroup(label) {
+219:     setMobileExpanded((prev) => (prev === label ? null : label));
+220:   }
+221: 
+222:   function closeMobile() {
+223:     setMobileOpen(false);
+224:     setMobileExpanded(null);
+225:   }
+226: 
+227:   return (
+228:     <nav ref={navRef}>
+229:       {/* Logo */}
+230:       <Link href="/" className="nav-logo" style={{ textDecoration: "none" }}>
+231:         <span className="name">agni</span>
+232:         <span className="by">by ravan.ai · india</span>
+233:       </Link>
+234: 
+235:       {/* Desktop nav */}
+236:       <div className="nav-links-desktop">
+237:         {GROUPS.map((group) => (
+238:           <DesktopNavItem
+239:             key={group.label}
+240:             group={group}
+241:             activeGroup={activeGroup}
+242:             onToggle={toggleDesktopGroup}
+243:             onClose={() => setActiveGroup(null)}
+244:           />
+245:         ))}
+246:       </div>
+247: 
+248:       <div className="nav-right">
+249:         {/* External app link stays anchor */}
+250:         <a
+251:           href="https://app.ravan.ai/"
+252:           className="nav-cta"
+253:           target="_blank"
+254:           rel="noopener"
+255:         >
+256:           start free
+257:         </a>
+258:       </div>
+259: 
+260:       {/* Hamburger */}
+261:       <button
+262:         className={`nav-burger${mobileOpen ? " open" : ""}`}
+263:         onClick={() => setMobileOpen((o) => !o)}
+264:         aria-label={mobileOpen ? "Close menu" : "Open menu"}
+265:       >
+266:         <span />
+267:         <span />
+268:         <span />
+269:       </button>
+270: 
+271:       {/* Mobile overlay */}
+272:       {mobileOpen && (
+273:         <div className="nav-mobile-overlay" onClick={closeMobile}>
+274:           <div className="nav-mobile-menu" onClick={(e) => e.stopPropagation()}>
+275:             {GROUPS.map((group) => (
+276:               <MobileNavItem
+277:                 key={group.label}
+278:                 group={group}
+279:                 expanded={mobileExpanded === group.label}
+280:                 onToggle={toggleMobileGroup}
+281:                 onClose={closeMobile}
+282:               />
+283:             ))}
+284:             {/* External app link stays anchor */}
+285:             <a
+286:               href="https://app.ravan.ai/"
+287:               className="nav-mobile-cta"
+288:               target="_blank"
+289:               rel="noopener"
+290:               onClick={closeMobile}
+291:             >
+292:               start free →
+293:             </a>
+294:           </div>
+295:         </div>
+296:       )}
+297:     </nav>
+298:   );
+299: }
+
+1: import Link from "next/link";
+2: 
+3: export default function Footer() {
+4:   return (
+5:     <footer className="site-footer blackout">
+6:       <div className="footer-top">
+7:         <div className="footer-brand">
+8:           <div className="footer-logo">
+9:             <span className="footer-logo-name">agni</span>
+10:             <span className="footer-logo-by">by ravan.ai</span>
+11:           </div>
+12:           <p className="footer-tagline">
+13:             India&apos;s most natural real-time voice AI. Built for how Bharat
+14:             actually talks — in Hinglish, Hindi, Tamil + 8 more.
+15:           </p>
+16:           <div className="footer-badges">
+17:             <span className="footer-badge">India Servers</span>
+18:             <span className="footer-badge">Sub-300ms</span>
+19:             <span className="footer-badge">Hinglish Native</span>
+20:           </div>
+21:           <p className="footer-address">Ravan.ai · New Delhi, India</p>
+22:           <div className="footer-social">
+23:             <a
+24:               href="https://www.linkedin.com/company/ravan-ai/"
+25:               target="_blank"
+26:               rel="noopener"
+27:               className="footer-social-link"
+28:               title="LinkedIn"
+29:             >
+30:               <svg viewBox="0 0 24 24" fill="currentColor">
+31:                 <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z" />
+32:                 <circle cx="4" cy="4" r="2" />
+33:               </svg>
+34:             </a>
+35:             <a
+36:               href="https://x.com/Ravan_Ai_Agent"
+37:               target="_blank"
+38:               rel="noopener"
+39:               className="footer-social-link"
+40:               title="X / Twitter"
+41:             >
+42:               <svg viewBox="0 0 24 24" fill="currentColor">
+43:                 <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+44:               </svg>
+45:             </a>
+46:             <a
+47:               href="https://www.instagram.com/ravan.aiagent/"
+48:               target="_blank"
+49:               rel="noopener"
+50:               className="footer-social-link"
+51:               title="Instagram"
+52:             >
+53:               <svg
+54:                 viewBox="0 0 24 24"
+55:                 fill="none"
+56:                 stroke="currentColor"
+57:                 strokeWidth="1.8"
+58:                 strokeLinecap="round"
+59:                 strokeLinejoin="round"
+60:               >
+61:                 <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+62:                 <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z" />
+63:                 <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+64:               </svg>
+65:             </a>
+66:             <a
+67:               href="http://facebook.com/theravanai"
+68:               target="_blank"
+69:               rel="noopener"
+70:               className="footer-social-link"
+71:               title="Facebook"
+72:             >
+73:               <svg viewBox="0 0 24 24" fill="currentColor">
+74:                 <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z" />
+75:               </svg>
+76:             </a>
+77:           </div>
+78:         </div>
+79: 
+80:         <div className="footer-links-wrap">
+81:           <div className="footer-col">
+82:             <span className="footer-col-label">Product</span>
+83:             <Link href="/#demo">Live Demo</Link>
+84:             <Link href="/#languages">Languages</Link>
+85:             <Link href="/#features">Why Agni</Link>
+86:             <Link href="/pricing">Pricing &amp; Plans</Link>
+87:             <Link href="/roi-calculator">ROI Calculator</Link>
+88:           </div>
+89:           <div className="footer-col">
+90:             <span className="footer-col-label">Use Cases</span>
+91:             <Link href="/#usecases">Telesales</Link>
+92:             <Link href="/#usecases">EMI Collections</Link>
+93:             <Link href="/#usecases">Customer Support</Link>
+94:             <Link href="/case-studies">Case Studies</Link>
+95:             <Link href="/case-studies/insurance-renewal-outbound">
+96:               Insurance
+97:             </Link>
+98:           </div>
+99:           <div className="footer-col">
+100:             <span className="footer-col-label">Developers</span>
+101:             <a href="https://docs.ravan.ai/" target="_blank" rel="noopener">
+102:               API Docs
+103:             </a>
+104:             <a href="https://docs.ravan.ai/" target="_blank" rel="noopener">
+105:               Quickstart
+106:             </a>
+107:             <a href="https://docs.ravan.ai/" target="_blank" rel="noopener">
+108:               SDKs
+109:             </a>
+110:             <a href="https://docs.ravan.ai/" target="_blank" rel="noopener">
+111:               Webhooks
+112:             </a>
+113:             <a href="https://docs.ravan.ai/" target="_blank" rel="noopener">
+114:               API Reference
+115:             </a>
+116:           </div>
+117:           <div className="footer-col">
+118:             <span className="footer-col-label">Company</span>
+119:             <Link href="/blog">Blog</Link>
+120:             <Link href="/press">Press &amp; News</Link>
+121:             <Link href="/integrations">Integrations</Link>
+122:             <Link href="/faq">FAQ</Link>
+123:             <a href="https://ravan.ai" target="_blank" rel="noopener">
+124:               Ravan.ai Global
+125:             </a>
+126:             <a href="mailto:info@ravan.ai">Contact Sales</a>
+127:             <a href="mailto:info@ravan.ai">info@ravan.ai</a>
+128:           </div>
+129:         </div>
+130:       </div>
+131: 
+132:       <div className="footer-mid">
+133:         <p className="footer-mid-note">
+134:           Starting at ₹2,999/month · No credit card required · Live in &lt; 7
+135:           days · Cancel anytime
+136:         </p>
+137:         <a
+138:           href="https://app.ravan.ai/"
+139:           className="footer-mid-cta"
+140:           target="_blank"
+141:           rel="noopener"
+142:         >
+143:           start free →
+144:         </a>
+145:       </div>
+146: 
+147:       <div className="footer-bottom">
+148:         <span className="footer-copy">
+149:           © 2025 Ravan.ai · Agni India · All rights reserved
+150:         </span>
+151:         <div className="footer-legal">
+152:           <Link href="/privacy">Privacy Policy</Link>
+153:           <Link href="/terms">Terms of Service</Link>
+154:           <Link href="/refund">Refund Policy</Link>
+155:           <span className="footer-india-flag">🇮🇳 Made in India</span>
+156:         </div>
+157:       </div>
+158:     </footer>
+159:   );
+160: }
+
+===== relevant globals theme/nav/css =====
+1::root {
+81:  --nav-height: 72px;
+99:body {
+146:body::after {
+377:.section-light .features-header h2 {
+428:.section-light .comp-footer {
+432:.section-light .comp-footer strong {
+582:nav {
+597:.nav-logo {
+604:.nav-logo .name {
+611:.nav-logo .by {
+618:/* ─ Desktop nav ─ */
+619:.nav-links-desktop {
+625:.nav-right {
+630:/* Shared typography for desktop nav elements */
+631:.nav-links a,
+632:.nav-direct-link,
+633:.nav-group-btn,
+634:.nav-dd-label,
+635:.nav-cta {
+642:/* keep .nav-links for legacy pages */
+643:.nav-links {
+649:.nav-links a {
+655:.nav-links a:hover {
+660:.nav-direct-link {
+668:.nav-direct-link:hover {
+674:.nav-group {
+678:.nav-group-btn {
+691:.nav-group-btn:hover,
+692:.nav-group-open .nav-group-btn {
+697:.nav-chevron {
+703:.nav-group-open .nav-chevron {
+709:.nav-dropdown {
+738:.nav-dropdown-item {
+748:.nav-dropdown-item:hover {
+752:.nav-dd-label {
+757:.nav-dd-desc {
+766:.nav-cta {
+777:.nav-cta:hover {
+784:.nav-burger {
+797:.nav-burger span {
+808:.nav-burger.open span:nth-child(1) {
+812:.nav-burger.open span:nth-child(2) {
+816:.nav-burger.open span:nth-child(3) {
+821:.nav-mobile-overlay {
+832:.nav-mobile-menu {
+844:.nav-mobile-direct {
+857:.nav-mobile-direct:hover {
+862:.nav-mobile-group {
+866:.nav-mobile-group-btn {
+883:.nav-mobile-group-btn:hover,
+884:.nav-mobile-group-btn.expanded {
+888:.nav-mobile-group-btn.expanded .nav-chevron {
+893:.nav-mobile-sub {
+900:.nav-mobile-sub-item {
+910:.nav-mobile-sub-item:hover {
+914:.nav-mobile-sub-item .nav-dd-label {
+919:.nav-mobile-sub-item .nav-dd-desc {
+924:.nav-mobile-cta {
+941:.nav-mobile-cta:hover {
+1074:.hero .btn-primary {
+1641:.demo-body {
+2220:.lang-header {
+2229:.lang-header-left {
+2245:.lang-header h2 {
+2253:.lang-header h2 em {
+2258:.lang-header-left p {
+2267:.lang-header-stats {
+3137:.lang-modal-footer {
+3496:.uc-call-footer {
+3523:.features-header {
+3532:.features-header h2 {
+3540:.features-header h2 em {
+3545:.features-header p {
+3649:.uc-header {
+3658:.uc-header h2 {
+3666:.uc-header h2 em {
+3671:.uc-header p {
+4504:.news-header {
+4518:.news-header h2 {
+4527:.news-header h2 em {
+4532:.news-header p {
+4539:.news-body {
+4767:.pricing-header {
+4776:.pricing-header h2 {
+4785:.pricing-header h2 em {
+4790:.pricing-header p {
+5177:.bench-header {
+5186:.bench-header h2 {
+5195:.bench-header h2 em {
+5200:.bench-header p {
+5388:  --compare-text-body: #c7beb3;
+5397:.compare-header {
+5415:.compare-header h2 {
+5424:.compare-header h2 em {
+5429:.compare-header p {
+5433:  color: var(--compare-text-body);
+5491:.ct tbody tr {
+5496:.ct tbody tr:nth-child(even) {
+5500:.ct tbody tr:hover {
+5509:  color: var(--compare-text-body);
+5640:  color: var(--compare-text-body);
+5677:.compare-footer {
+5686:.compare-footer-note {
+5702:.compliance-header {
+5711:.compliance-header h2 {
+5719:.compliance-header h2 em {
+5724:.compliance-header p {
+5821:.comp-footer {
+5831:.comp-footer strong {
+5873:.btn-primary {
+5889:.btn-primary:hover {
+5895:.btn-ghost {
+5910:.btn-ghost:hover {
+5916:footer.blackout:not(.site-footer) {
+5929:footer.blackout:not(.site-footer) .left {
+5936:footer.blackout:not(.site-footer) .right {
+5942:footer.blackout:not(.site-footer) .right a {
+5952:footer.blackout:not(.site-footer) .right a:hover {
+5957:.site-footer {
+5965:.footer-top {
+5973:.footer-brand {
+5979:.footer-logo {
+5985:.footer-logo-name {
+5994:.footer-logo-by {
+6002:.footer-tagline {
+6011:.footer-badges {
+6018:.footer-badge {
+6030:.footer-address {
+6038:.footer-social {
+6044:.footer-social-link {
+6061:.footer-social-link svg {
+6066:.footer-social-link:hover {
+6072:.footer-links-wrap {
+6078:.footer-col {
+6084:.footer-col-label {
+6095:.footer-col a {
+6108:.footer-col a:hover {
+6112:.footer-mid {
+6122:.footer-mid-note {
+6130:.footer-mid-cta {
+6146:.footer-mid-cta:hover {
+6151:.footer-bottom {
+6160:.footer-copy {
+6167:.footer-legal {
+6174:.footer-legal a {
+6186:.footer-legal a:hover {
+6190:.footer-india-flag {
+6198:  .footer-top {
+6203:  .footer-links-wrap {
+6209:  .site-footer {
+6213:  .footer-links-wrap {
+6217:  .footer-bottom {
+6307:  /* Replace nav backdrop-filter with solid bg — saves per-frame GPU composite */
+6308:  nav {
+6338:  nav {
+6342:  .nav-links-desktop,
+6343:  .nav-right {
+6347:  .nav-burger {
+6351:  .nav-links {
+6419:  .demo-body {
+6458:  .lang-header {
+6463:  .lang-header h2 {
+6467:  .lang-header-stats {
+6597:  .uc-header {
+6774:  .news-body {
+6830:  .compare-header {
+6836:  .compare-header p {
+6902:  .site-footer {
+6914:  nav {
+6918:  .nav-logo .name {
+6922:  .nav-logo .by {
+6988:  .hero .btn-primary {
+7013:  .lang-header-stats {
+7103:  .features-header,
+7104:  .uc-header,
+7105:  .lang-header,
+7106:  .bench-header,
+7107:  .pricing-header,
+7108:  .compliance-header {
+7113:  .features-header p,
+7114:  .uc-header p,
+7115:  .lang-header p,
+7116:  .bench-header p,
+7117:  .pricing-header p,
+7118:  .compliance-header p {
+7170:  .footer-links-wrap {
+7174:  .footer-col {
+7380:.dev-step-card-body {
+7927:.vol-header {
+7941:.vol-header h3 {
+7952:.vol-header p {
+8710:.hcap-footer {
+8716:.hcap-footer p {
+8737::root {
+8805:body {
+8815:body::after,
+8844:nav {
+8845:  height: var(--nav-height);
+8853:.nav-logo .name {
+8861:.nav-logo .by {
+8865:.nav-direct-link,
+8866:.nav-group-btn {
+8871:.nav-direct-link:hover,
+8872:.nav-group-btn:hover,
+8873:.nav-group-open .nav-group-btn {
+8878:.nav-dropdown {
+8884:.nav-dropdown-item:hover {
+8888:.nav-dd-label {
+8892:.nav-dd-desc {
+8896:.nav-cta,
+8897:.nav-mobile-cta {
+8904:.nav-cta:hover,
+8905:.nav-mobile-cta:hover {
+8911:.nav-burger {
+8915:.nav-mobile-overlay {
+8919:.nav-mobile-menu {
+8925:.nav-mobile-direct,
+8926:.nav-mobile-group-btn {
+8931:.nav-mobile-direct:hover,
+8932:.nav-mobile-group-btn:hover,
+8933:.nav-mobile-group-btn.expanded {
+8937:.nav-mobile-sub-item:hover {
+9015:.btn-primary,
+9025:.btn-primary:hover,
+9068:.lang-header h2,
+9069:.features-header h2,
+9070:.uc-header h2,
+9071:.news-header h2,
+9072:.pricing-header h2,
+9078:.footer-logo-name {
+9087:.lang-header h2 em,
+9088:.features-header h2 em,
+9089:.uc-header h2 em,
+9090:.news-header h2 em,
+9091:.pricing-header h2 em,
+9097:.demo-body,
+9098:.lang-header-left p,
+9099:.features-header p,
+9100:.uc-header p,
+9101:.news-header p,
+9102:.pricing-header p,
+9109:.footer-tagline {
+9215:.uc-call-footer,
+9216:.lang-modal-footer {
+9380:.site-footer {
+9386:.site-footer .footer-logo-name,
+9387:.site-footer h3,
+9388:.site-footer strong {
+9392:.site-footer p,
+9393:.site-footer a,
+9394:.footer-tagline,
+9395:.footer-address,
+9396:.footer-logo-by {
+9400:.footer-badge {
+9408:  nav {
+9430:  .news-body {
+9449::root {
+9461:footer.blackout:not(.site-footer) {
+9480:/* Generic corporate section headers for leftover sections. */
+
+===== validation scripts =====
+9:    "lint": "eslint .",
+10:    "check:types": "tsc --noEmit --project tsconfig.json",
+13:    "verify": "npm run lint && npm run check:types && npm run check:build",
+15:    "check:build": "next build"
